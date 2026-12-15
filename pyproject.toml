@@ -11,7 +11,11 @@ requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE", "NOTICE", "THIRD_PARTY.md"]
 authors = [{ name = "Vivek Asokan" }]
-dependencies = ["networkx==3.7"]
+# networkx 3.7 requires Python >= 3.12, so Python 3.11 resolves to 3.6.1, the newest release that supports it.
+dependencies = [
+  "networkx==3.7; python_version >= '3.12'",
+  "networkx==3.6.1; python_version < '3.12'",
+]
 
 [project.urls]
 Homepage = "https://github.com/vivekasokan-sec/ad-attack-path-audit"

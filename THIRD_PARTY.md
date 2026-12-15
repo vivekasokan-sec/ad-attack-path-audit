@@ -4,7 +4,7 @@ Items below are present in this repository or installed when you run it. Each on
 
 ## networkx
 
-networkx 3.7 is the runtime graph library. It is installed from PyPI and is not copied into this tree. Licence: BSD-3-Clause. https://github.com/networkx/networkx
+networkx 3.7 is the runtime graph library (3.6.1 on Python 3.11, because 3.7 needs Python 3.12 or newer). It is installed from PyPI and is not copied into this tree. Licence: BSD-3-Clause. https://github.com/networkx/networkx
 
 ## MITRE ATT&CK
 
