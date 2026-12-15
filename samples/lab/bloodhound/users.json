@@ -1,0 +1,1105 @@
+{
+  "data": [
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-500",
+      "Properties": {
+        "name": "administrator@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=Administrator,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "Administrator",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1117",
+          "RightName": "ForceChangePassword",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-502",
+      "Properties": {
+        "name": "krbtgt@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=krbtgt,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "krbtgt",
+        "useraccountcontrol": 514,
+        "enabled": false,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1100",
+      "Properties": {
+        "name": "alice@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=alice,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "alice",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2025-07-17T00:00:00Z",
+        "lastlogontimestamp": "2025-07-17T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1101",
+      "Properties": {
+        "name": "bob@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=bob,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "bob",
+        "useraccountcontrol": 514,
+        "enabled": false,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "serviceprincipalnames": [
+          "HTTP/retired.viveka.lab"
+        ],
+        "hasspn": true,
+        "whencreated": "2020-01-01T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1102",
+      "Properties": {
+        "name": "svc-disabled-da@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=svc-disabled-da,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "svc-disabled-da",
+        "useraccountcontrol": 514,
+        "enabled": false,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "serviceprincipalnames": [
+          "HTTP/old-sql.viveka.lab"
+        ],
+        "hasspn": true,
+        "whencreated": "2020-01-01T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1103",
+      "Properties": {
+        "name": "carol@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=carol,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "carol",
+        "useraccountcontrol": 4194816,
+        "enabled": true,
+        "dontreqpreauth": true,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1116",
+          "RightName": "AllExtendedRights",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1104",
+      "Properties": {
+        "name": "sam@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=sam,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "sam",
+        "useraccountcontrol": 4194816,
+        "enabled": true,
+        "dontreqpreauth": true,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1105",
+      "Properties": {
+        "name": "asrep-disabled@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=asrep-disabled,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "asrep-disabled",
+        "useraccountcontrol": 4194818,
+        "enabled": false,
+        "dontreqpreauth": true,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1106",
+      "Properties": {
+        "name": "viveka.admin@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=viveka.admin,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "viveka.admin",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-05-17T00:00:00Z",
+        "lastlogontimestamp": "2026-05-17T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1107",
+      "Properties": {
+        "name": "svc-viveka-backup@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=svc-viveka-backup,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "svc-viveka-backup",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-06-16T00:00:00Z",
+        "lastlogontimestamp": "2026-06-16T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1108",
+      "Properties": {
+        "name": "oldadmin@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=oldadmin,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "oldadmin",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2025-10-15T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1109",
+      "Properties": {
+        "name": "newadmin@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=newadmin,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "newadmin",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1110",
+      "Properties": {
+        "name": "svc-sql@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=svc-sql,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "svc-sql",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "serviceprincipalnames": [
+          "MSSQLSvc/viveka-sql.viveka.lab"
+        ],
+        "hasspn": true,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1114",
+          "RightName": "WriteDacl",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1111",
+      "Properties": {
+        "name": "svc-web@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=svc-web,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "svc-web",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "serviceprincipalnames": [
+          "HTTP/viveka-web.viveka.lab"
+        ],
+        "hasspn": true,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1112",
+      "Properties": {
+        "name": "gmsa-sql@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=gmsa-sql,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "gmsa-sql",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "serviceprincipalnames": [
+          "HTTP/gmsa.viveka.lab"
+        ],
+        "hasspn": true,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z",
+        "gmsa": true
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1113",
+      "Properties": {
+        "name": "frank@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=frank,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "frank",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1114",
+      "Properties": {
+        "name": "grace@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=grace,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "grace",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1115",
+      "Properties": {
+        "name": "yara@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=yara,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "yara",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1116",
+      "Properties": {
+        "name": "uma@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=uma,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "uma",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1117",
+      "Properties": {
+        "name": "fiona@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=fiona,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "fiona",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1118",
+      "Properties": {
+        "name": "rbcd-writer@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=rbcd-writer,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "rbcd-writer",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1119",
+      "Properties": {
+        "name": "victor@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=victor,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "victor",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1120",
+      "Properties": {
+        "name": "wendy@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=wendy,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "wendy",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1121",
+      "Properties": {
+        "name": "tom@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=tom,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "tom",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1122",
+      "Properties": {
+        "name": "nora@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=nora,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "nora",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1123",
+      "Properties": {
+        "name": "owen@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=owen,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "owen",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1124",
+      "Properties": {
+        "name": "paula@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=paula,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "paula",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1125",
+      "Properties": {
+        "name": "c1@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=c1,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "c1",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1126",
+      "Properties": {
+        "name": "c2@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=c2,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "c2",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1127",
+      "Properties": {
+        "name": "c3@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=c3,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "c3",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1128",
+      "Properties": {
+        "name": "c4@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=c4,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "c4",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1129",
+      "Properties": {
+        "name": "pete@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=pete,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "pete",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1130",
+      "Properties": {
+        "name": "agent-enroll@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=agent-enroll,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "agent-enroll",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1131",
+      "Properties": {
+        "name": "peggy@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=peggy,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "peggy",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1132",
+      "Properties": {
+        "name": "pki-writer@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=pki-writer,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "pki-writer",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1133",
+      "Properties": {
+        "name": "ca-operator@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=ca-operator,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "ca-operator",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1134",
+      "Properties": {
+        "name": "sidext-user@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=sidext-user,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "sidext-user",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1135",
+      "Properties": {
+        "name": "ama-user@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=ama-user,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "ama-user",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1136",
+      "Properties": {
+        "name": "legacy-enroll@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=legacy-enroll,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "legacy-enroll",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1137",
+      "Properties": {
+        "name": "mapped-admin@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=mapped-admin,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "mapped-admin",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z",
+        "altsecurityidentities": [
+          "X509:<S>CN=Administrator"
+        ]
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1138",
+      "Properties": {
+        "name": "strong-map@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=strong-map,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "strong-map",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z",
+        "altsecurityidentities": [
+          "X509:<I>CN=VIVEKA-CA,DC=viveka,DC=lab<SR>0123456789ABCDEF"
+        ]
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1139",
+      "Properties": {
+        "name": "heidi@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=heidi,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "heidi",
+        "useraccountcontrol": 524800,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": true,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": true,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1140",
+      "Properties": {
+        "name": "ivan@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=ivan,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "ivan",
+        "useraccountcontrol": 16777728,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": true,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513",
+      "AllowedToDelegate": [
+        "cifs/VIVEKA-DC.viveka.lab"
+      ]
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1141",
+      "Properties": {
+        "name": "legacy-deleg@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=legacy-deleg,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "legacy-deleg",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513",
+      "AllowedToDelegate": [
+        "cifs/VIVEKA-DC.viveka.lab"
+      ]
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1142",
+      "Properties": {
+        "name": "pat@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=pat,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "pat",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1143",
+      "Properties": {
+        "name": "disabled-enrollee@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=disabled-enrollee,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "disabled-enrollee",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1144",
+      "Properties": {
+        "name": "codesign-user@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=codesign-user,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "codesign-user",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1145",
+      "Properties": {
+        "name": "secure-user@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=secure-user,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "secure-user",
+        "useraccountcontrol": 512,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "lastlogon": "2026-12-03T00:00:00Z",
+        "lastlogontimestamp": "2026-12-03T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-513"
+    }
+  ],
+  "meta": {
+    "count": 48,
+    "dataType": "users",
+    "version": 6,
+    "collectorVersion": "synthetic"
+  }
+}

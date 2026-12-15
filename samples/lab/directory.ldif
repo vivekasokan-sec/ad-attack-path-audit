@@ -1,0 +1,1286 @@
+# Synthetic directory export for viveka.lab. Every account is fictional.
+version: 1
+
+dn: DC=viveka,DC=lab
+objectClass: top
+objectClass: domain
+objectClass: domainDNS
+cn: lab
+objectSid:: AQQAAAAAAAUVAAAAAcqaOwLKmjsDypo7
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAQAsAADAAAABQA4AAABAAABAAAA
+ qvYxEQec0RH3nwDAT8Lc0gEFAAAAAAAFFQAAAAHKmjsCypo7A8qaO18EAAAFADgAAAEAAAEAAAC
+ t9jERB5zREfefAMBPwtzSAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7XwQAAAUAOAAAAQAAAQAAAK
+ r2MREHnNER958AwE/C3NIBBQAAAAAABRUAAAABypo7AsqaOwPKmjtgBAAA
+
+dn: CN=Administrator,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: Administrator
+sAMAccountName: Administrator
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo79AEAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAQAQAABAAAABQA4AAABAAABAAAA
+ cJUpAG0k0BGnaACqAG4FKQEFAAAAAAAFFQAAAAHKmjsCypo7A8qaO10EAAA=
+
+dn: CN=krbtgt,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: krbtgt
+sAMAccountName: krbtgt
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo79gEAAA==
+userAccountControl: 514
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=alice,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: alice
+sAMAccountName: alice
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7TAQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20250717000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=bob,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: bob
+sAMAccountName: bob
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7TQQAAA==
+userAccountControl: 514
+primaryGroupID: 513
+servicePrincipalName: HTTP/retired.viveka.lab
+whenCreated: 20200101000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=svc-disabled-da,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: svc-disabled-da
+sAMAccountName: svc-disabled-da
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7TgQAAA==
+userAccountControl: 514
+primaryGroupID: 513
+servicePrincipalName: HTTP/old-sql.viveka.lab
+whenCreated: 20200101000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=carol,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: carol
+sAMAccountName: carol
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7TwQAAA==
+userAccountControl: 4194816
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIALAABAAAAAAAkAAABAAABBQAA
+ AAAABRUAAAABypo7AsqaOwPKmjtcBAAA
+
+dn: CN=sam,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: sam
+sAMAccountName: sam
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7UAQAAA==
+userAccountControl: 4194816
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=asrep-disabled,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: asrep-disabled
+sAMAccountName: asrep-disabled
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7UQQAAA==
+userAccountControl: 4194818
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=viveka.admin,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: viveka.admin
+sAMAccountName: viveka.admin
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7UgQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20260517000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=svc-viveka-backup,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: svc-viveka-backup
+sAMAccountName: svc-viveka-backup
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7UwQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20260616000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=oldadmin,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: oldadmin
+sAMAccountName: oldadmin
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7VAQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20251015000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=newadmin,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: newadmin
+sAMAccountName: newadmin
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7VQQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=svc-sql,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: svc-sql
+sAMAccountName: svc-sql
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7VgQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+servicePrincipalName: MSSQLSvc/viveka-sql.viveka.lab
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIALAABAAAAAAAkAAAABAABBQAA
+ AAAABRUAAAABypo7AsqaOwPKmjtaBAAA
+
+dn: CN=svc-web,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: svc-web
+sAMAccountName: svc-web
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7VwQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+servicePrincipalName: HTTP/viveka-web.viveka.lab
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=gmsa-sql,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+objectClass: msDS-GroupManagedServiceAccount
+cn: gmsa-sql
+sAMAccountName: gmsa-sql
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7WAQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+servicePrincipalName: HTTP/gmsa.viveka.lab
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=frank,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: frank
+sAMAccountName: frank
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7WQQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=grace,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: grace
+sAMAccountName: grace
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7WgQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=yara,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: yara
+sAMAccountName: yara
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7WwQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=uma,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: uma
+sAMAccountName: uma
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7XAQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=fiona,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: fiona
+sAMAccountName: fiona
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7XQQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=rbcd-writer,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: rbcd-writer
+sAMAccountName: rbcd-writer
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7XgQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=victor,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: victor
+sAMAccountName: victor
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7XwQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=wendy,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: wendy
+sAMAccountName: wendy
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7YAQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=tom,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: tom
+sAMAccountName: tom
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7YQQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=nora,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: nora
+sAMAccountName: nora
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7YgQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=owen,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: owen
+sAMAccountName: owen
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7YwQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=paula,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: paula
+sAMAccountName: paula
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7ZAQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=c1,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: c1
+sAMAccountName: c1
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7ZQQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=c2,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: c2
+sAMAccountName: c2
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7ZgQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=c3,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: c3
+sAMAccountName: c3
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7ZwQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=c4,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: c4
+sAMAccountName: c4
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7aAQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=pete,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: pete
+sAMAccountName: pete
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7aQQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=agent-enroll,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: agent-enroll
+sAMAccountName: agent-enroll
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7agQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=peggy,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: peggy
+sAMAccountName: peggy
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7awQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=pki-writer,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: pki-writer
+sAMAccountName: pki-writer
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7bAQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=ca-operator,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: ca-operator
+sAMAccountName: ca-operator
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7bQQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=sidext-user,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: sidext-user
+sAMAccountName: sidext-user
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7bgQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=ama-user,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: ama-user
+sAMAccountName: ama-user
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7bwQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=legacy-enroll,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: legacy-enroll
+sAMAccountName: legacy-enroll
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7cAQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=mapped-admin,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: mapped-admin
+sAMAccountName: mapped-admin
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7cQQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+altSecurityIdentities: X509:<S>CN=Administrator
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=strong-map,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: strong-map
+sAMAccountName: strong-map
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7cgQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+altSecurityIdentities: X509:<I>CN=VIVEKA-CA,DC=viveka,DC=lab<SR>0123456789AB
+ CDEF
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=heidi,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: heidi
+sAMAccountName: heidi
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7cwQAAA==
+userAccountControl: 524800
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=ivan,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: ivan
+sAMAccountName: ivan
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7dAQAAA==
+userAccountControl: 16777728
+primaryGroupID: 513
+msDS-AllowedToDelegateTo: cifs/VIVEKA-DC.viveka.lab
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=legacy-deleg,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: legacy-deleg
+sAMAccountName: legacy-deleg
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7dQQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+msDS-AllowedToDelegateTo: cifs/VIVEKA-DC.viveka.lab
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=pat,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: pat
+sAMAccountName: pat
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7dgQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=disabled-enrollee,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: disabled-enrollee
+sAMAccountName: disabled-enrollee
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7dwQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=codesign-user,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: codesign-user
+sAMAccountName: codesign-user
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7eAQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=secure-user,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: secure-user
+sAMAccountName: secure-user
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7eQQAAA==
+userAccountControl: 512
+primaryGroupID: 513
+whenCreated: 20200101000000.0Z
+lastLogonTimestamp: 20261203000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=VIVEKA-DC,CN=Computers,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+objectClass: computer
+cn: VIVEKA-DC
+sAMAccountName: VIVEKA-DC$
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo76AMAAA==
+userAccountControl: 532480
+primaryGroupID: 516
+whenCreated: 20200101000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAQAQAABAAAABQA4ACAAAAABAAAA
+ 5cN4P5r3vUaguJ0YEW3ceQEFAAAAAAAFFQAAAAHKmjsCypo7A8qaO14EAAA=
+msDS-AllowedToActOnBehalfOfOtherIdentity:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAA
+ AAABRUAAAABypo7AsqaOwPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIALAAB
+ AAAAAAAkAAAAABABBQAAAAAABRUAAAABypo7AsqaOwPKmjvtAwAA
+
+dn: CN=VIVEKA-FTS,CN=Computers,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+objectClass: computer
+cn: VIVEKA-FTS
+sAMAccountName: VIVEKA-FTS$
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo76QMAAA==
+userAccountControl: 528384
+primaryGroupID: 515
+whenCreated: 20200101000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=VIVEKA-SQL,CN=Computers,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+objectClass: computer
+cn: VIVEKA-SQL
+sAMAccountName: VIVEKA-SQL$
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo76gMAAA==
+userAccountControl: 16781312
+primaryGroupID: 515
+msDS-AllowedToDelegateTo: cifs/VIVEKA-DC.viveka.lab
+msDS-AllowedToDelegateTo: ldap/VIVEKA-DC.viveka.lab
+whenCreated: 20200101000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=VIVEKA-WEB,CN=Computers,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+objectClass: computer
+cn: VIVEKA-WEB
+sAMAccountName: VIVEKA-WEB$
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo76wMAAA==
+userAccountControl: 4096
+primaryGroupID: 515
+msDS-AllowedToDelegateTo: http/viveka-web.viveka.lab
+whenCreated: 20200101000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=VIVEKA-CL2,CN=Computers,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+objectClass: computer
+cn: VIVEKA-CL2
+sAMAccountName: VIVEKA-CL2$
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo77AMAAA==
+userAccountControl: 4096
+primaryGroupID: 515
+whenCreated: 20200101000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+msDS-AllowedToActOnBehalfOfOtherIdentity:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAA
+ AAABRUAAAABypo7AsqaOwPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIALAAB
+ AAAAAAAkAAAAABABBQAAAAAABRUAAAABypo7AsqaOwPKmjvtAwAA
+
+dn: CN=VIVEKA-CL1,CN=Computers,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+objectClass: computer
+cn: VIVEKA-CL1
+sAMAccountName: VIVEKA-CL1$
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo77QMAAA==
+userAccountControl: 4096
+primaryGroupID: 515
+whenCreated: 20200101000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=VIVEKA-OLD,CN=Computers,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+objectClass: computer
+cn: VIVEKA-OLD
+sAMAccountName: VIVEKA-OLD$
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo77gMAAA==
+userAccountControl: 528386
+primaryGroupID: 515
+whenCreated: 20200101000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=VIVEKA-DLG,CN=Computers,DC=viveka,DC=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+objectClass: computer
+cn: VIVEKA-DLG
+sAMAccountName: VIVEKA-DLG$
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo77wMAAA==
+userAccountControl: 16781312
+primaryGroupID: 515
+msDS-AllowedToDelegateTo: http/viveka-web.viveka.lab
+whenCreated: 20200101000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=Domain Admins,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: group
+cn: Domain Admins
+sAMAccountName: Domain Admins
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAA==
+whenCreated: 20200101000000.0Z
+member: CN=Administrator,CN=Users,DC=viveka,DC=lab
+member: CN=svc-sql,CN=Users,DC=viveka,DC=lab
+member: CN=svc-disabled-da,CN=Users,DC=viveka,DC=lab
+member: CN=viveka.admin,CN=Users,DC=viveka,DC=lab
+member: CN=mapped-admin,CN=Users,DC=viveka,DC=lab
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIAUAACAAAAAAAkAAAAABABBQAA
+ AAAABRUAAAABypo7AsqaOwPKmjtZBAAAAAAkAAAAABABBQAAAAAABRUAAAABypo7AsqaOwPKmjv
+ QBwAA
+
+dn: CN=Enterprise Admins,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: group
+cn: Enterprise Admins
+sAMAccountName: Enterprise Admins
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7BwIAAA==
+whenCreated: 20200101000000.0Z
+member: CN=Administrator,CN=Users,DC=viveka,DC=lab
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIALAABAAAAAAAkAAAACAABBQAA
+ AAAABRUAAAABypo7AsqaOwPKmjtbBAAA
+
+dn: CN=Schema Admins,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: group
+cn: Schema Admins
+sAMAccountName: Schema Admins
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7BgIAAA==
+whenCreated: 20200101000000.0Z
+member: CN=Administrator,CN=Users,DC=viveka,DC=lab
+member: CN=oldadmin,CN=Users,DC=viveka,DC=lab
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=Administrators,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: group
+cn: Administrators
+sAMAccountName: Administrators
+objectSid:: AQIAAAAAAAUgAAAAIAIAAA==
+whenCreated: 20200101000000.0Z
+member: CN=Administrator,CN=Users,DC=viveka,DC=lab
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=Domain Controllers,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: group
+cn: Domain Controllers
+sAMAccountName: Domain Controllers
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7BAIAAA==
+whenCreated: 20200101000000.0Z
+member: CN=VIVEKA-DC,CN=Computers,DC=viveka,DC=lab
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=Domain Users,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: group
+cn: Domain Users
+sAMAccountName: Domain Users
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AQIAAA==
+whenCreated: 20200101000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=Domain Computers,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: group
+cn: Domain Computers
+sAMAccountName: Domain Computers
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AwIAAA==
+whenCreated: 20200101000000.0Z
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=Account Operators,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: group
+cn: Account Operators
+sAMAccountName: Account Operators
+objectSid:: AQIAAAAAAAUgAAAAJAIAAA==
+whenCreated: 20200101000000.0Z
+member: CN=sam,CN=Users,DC=viveka,DC=lab
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=Backup Operators,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: group
+cn: Backup Operators
+sAMAccountName: Backup Operators
+objectSid:: AQIAAAAAAAUgAAAAJwIAAA==
+whenCreated: 20200101000000.0Z
+member: CN=svc-viveka-backup,CN=Users,DC=viveka,DC=lab
+member: CN=newadmin,CN=Users,DC=viveka,DC=lab
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=contractors,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: group
+cn: contractors
+sAMAccountName: contractors
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo70QcAAA==
+whenCreated: 20200101000000.0Z
+member: CN=c1,CN=Users,DC=viveka,DC=lab
+member: CN=c2,CN=Users,DC=viveka,DC=lab
+member: CN=c3,CN=Users,DC=viveka,DC=lab
+member: CN=c4,CN=Users,DC=viveka,DC=lab
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=helpdesk-admins,CN=Users,DC=viveka,DC=lab
+objectClass: top
+objectClass: group
+cn: helpdesk-admins
+sAMAccountName: helpdesk-admins
+objectSid:: AQUAAAAAAAUVAAAAAcqaOwLKmjsDypo70AcAAA==
+whenCreated: 20200101000000.0Z
+member: CN=nora,CN=Users,DC=viveka,DC=lab
+member: CN=owen,CN=Users,DC=viveka,DC=lab
+member: CN=paula,CN=Users,DC=viveka,DC=lab
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=VulnUser,CN=Certificate Templates,CN=Public Key Services,CN=Services,
+ CN=Configuration,DC=viveka,DC=lab
+objectClass: top
+objectClass: pKICertificateTemplate
+cn: VulnUser
+objectGUID: template:vulnuser
+msPKI-Certificate-Name-Flag: 1
+msPKI-Enrollment-Flag: 0
+msPKI-RA-Signature: 0
+msPKI-Template-Schema-Version: 2
+pKIExtendedKeyUsage: 1.3.6.1.5.5.7.3.2
+msPKI-Certificate-Application-Policy: 1.3.6.1.5.5.7.3.2
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAQAQAABAAAABQA4AAABAAABAAAA
+ aMkQDvt40hGQ1ADAT3ncVQEFAAAAAAAFFQAAAAHKmjsCypo7A8qaO9EHAAA=
+
+dn: CN=AnyPurpose,CN=Certificate Templates,CN=Public Key Services,CN=Service
+ s,CN=Configuration,DC=viveka,DC=lab
+objectClass: top
+objectClass: pKICertificateTemplate
+cn: AnyPurpose
+objectGUID: template:anypurpose
+msPKI-Certificate-Name-Flag: 0
+msPKI-Enrollment-Flag: 0
+msPKI-RA-Signature: 0
+msPKI-Template-Schema-Version: 2
+pKIExtendedKeyUsage: 2.5.29.37.0
+msPKI-Certificate-Application-Policy: 2.5.29.37.0
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAQAQAABAAAABQA4AAABAAABAAAA
+ aMkQDvt40hGQ1ADAT3ncVQEFAAAAAAAFFQAAAAHKmjsCypo7A8qaO2kEAAA=
+
+dn: CN=AgentTmpl,CN=Certificate Templates,CN=Public Key Services,CN=Services
+ ,CN=Configuration,DC=viveka,DC=lab
+objectClass: top
+objectClass: pKICertificateTemplate
+cn: AgentTmpl
+objectGUID: template:agent
+msPKI-Certificate-Name-Flag: 0
+msPKI-Enrollment-Flag: 0
+msPKI-RA-Signature: 0
+msPKI-Template-Schema-Version: 2
+pKIExtendedKeyUsage: 1.3.6.1.4.1.311.20.2.1
+msPKI-Certificate-Application-Policy: 1.3.6.1.4.1.311.20.2.1
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAQAQAABAAAABQA4AAABAAABAAAA
+ aMkQDvt40hGQ1ADAT3ncVQEFAAAAAAAFFQAAAAHKmjsCypo7A8qaO2oEAAA=
+
+dn: CN=OnBehalf,CN=Certificate Templates,CN=Public Key Services,CN=Services,
+ CN=Configuration,DC=viveka,DC=lab
+objectClass: top
+objectClass: pKICertificateTemplate
+cn: OnBehalf
+objectGUID: template:onbehalf
+msPKI-Certificate-Name-Flag: 0
+msPKI-Enrollment-Flag: 0
+msPKI-RA-Signature: 1
+msPKI-Template-Schema-Version: 2
+pKIExtendedKeyUsage: 1.3.6.1.5.5.7.3.2
+msPKI-Certificate-Application-Policy: 1.3.6.1.5.5.7.3.2
+msPKI-RA-Application-Policies: 1.3.6.1.4.1.311.20.2.1
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=WritableTmpl,CN=Certificate Templates,CN=Public Key Services,CN=Servi
+ ces,CN=Configuration,DC=viveka,DC=lab
+objectClass: top
+objectClass: pKICertificateTemplate
+cn: WritableTmpl
+objectGUID: template:writable
+msPKI-Certificate-Name-Flag: 0
+msPKI-Enrollment-Flag: 0
+msPKI-RA-Signature: 0
+msPKI-Template-Schema-Version: 2
+pKIExtendedKeyUsage: 1.3.6.1.5.5.7.3.1
+msPKI-Certificate-Application-Policy: 1.3.6.1.5.5.7.3.1
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIALAABAAAAAAAkAAAAABABBQAA
+ AAAABRUAAAABypo7AsqaOwPKmjtrBAAA
+
+dn: CN=NoSecExt,CN=Certificate Templates,CN=Public Key Services,CN=Services,
+ CN=Configuration,DC=viveka,DC=lab
+objectClass: top
+objectClass: pKICertificateTemplate
+cn: NoSecExt
+objectGUID: template:nosec
+msPKI-Certificate-Name-Flag: 0
+msPKI-Enrollment-Flag: 524288
+msPKI-RA-Signature: 0
+msPKI-Template-Schema-Version: 2
+pKIExtendedKeyUsage: 1.3.6.1.5.5.7.3.2
+msPKI-Certificate-Application-Policy: 1.3.6.1.5.5.7.3.2
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAQAQAABAAAABQA4AAABAAABAAAA
+ aMkQDvt40hGQ1ADAT3ncVQEFAAAAAAAFFQAAAAHKmjsCypo7A8qaO24EAAA=
+
+dn: CN=AMATemplate,CN=Certificate Templates,CN=Public Key Services,CN=Servic
+ es,CN=Configuration,DC=viveka,DC=lab
+objectClass: top
+objectClass: pKICertificateTemplate
+cn: AMATemplate
+objectGUID: template:ama
+msPKI-Certificate-Name-Flag: 0
+msPKI-Enrollment-Flag: 0
+msPKI-RA-Signature: 0
+msPKI-Template-Schema-Version: 2
+pKIExtendedKeyUsage: 1.3.6.1.5.5.7.3.2
+msPKI-Certificate-Application-Policy: 1.3.6.1.5.5.7.3.2
+msPKI-Certificate-Policy: 2.999.1.1
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAQAQAABAAAABQA4AAABAAABAAAA
+ aMkQDvt40hGQ1ADAT3ncVQEFAAAAAAAFFQAAAAHKmjsCypo7A8qaO28EAAA=
+
+dn: CN=Schema1,CN=Certificate Templates,CN=Public Key Services,CN=Services,C
+ N=Configuration,DC=viveka,DC=lab
+objectClass: top
+objectClass: pKICertificateTemplate
+cn: Schema1
+objectGUID: template:schema1
+msPKI-Certificate-Name-Flag: 1
+msPKI-Enrollment-Flag: 0
+msPKI-RA-Signature: 0
+msPKI-Template-Schema-Version: 1
+pKIExtendedKeyUsage: 1.3.6.1.5.5.7.3.1
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAQAQAABAAAABQA4AAABAAABAAAA
+ aMkQDvt40hGQ1ADAT3ncVQEFAAAAAAAFFQAAAAHKmjsCypo7A8qaO3AEAAA=
+
+dn: CN=UserTemplate,CN=Certificate Templates,CN=Public Key Services,CN=Servi
+ ces,CN=Configuration,DC=viveka,DC=lab
+objectClass: top
+objectClass: pKICertificateTemplate
+cn: UserTemplate
+objectGUID: template:user
+msPKI-Certificate-Name-Flag: 0
+msPKI-Enrollment-Flag: 0
+msPKI-RA-Signature: 0
+msPKI-Template-Schema-Version: 2
+pKIExtendedKeyUsage: 1.3.6.1.5.5.7.3.2
+msPKI-Certificate-Application-Policy: 1.3.6.1.5.5.7.3.2
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAQAQAABAAAABQA4AAABAAABAAAA
+ aMkQDvt40hGQ1ADAT3ncVQEFAAAAAAAFFQAAAAHKmjsCypo7A8qaOwECAAA=
+
+dn: CN=SecureUser,CN=Certificate Templates,CN=Public Key Services,CN=Service
+ s,CN=Configuration,DC=viveka,DC=lab
+objectClass: top
+objectClass: pKICertificateTemplate
+cn: SecureUser
+objectGUID: template:secure
+msPKI-Certificate-Name-Flag: 1
+msPKI-Enrollment-Flag: 2
+msPKI-RA-Signature: 0
+msPKI-Template-Schema-Version: 2
+pKIExtendedKeyUsage: 1.3.6.1.5.5.7.3.2
+msPKI-Certificate-Application-Policy: 1.3.6.1.5.5.7.3.2
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAQAQAABAAAABQA4AAABAAABAAAA
+ aMkQDvt40hGQ1ADAT3ncVQEFAAAAAAAFFQAAAAHKmjsCypo7A8qaO3kEAAA=
+
+dn: CN=CodeSign,CN=Certificate Templates,CN=Public Key Services,CN=Services,
+ CN=Configuration,DC=viveka,DC=lab
+objectClass: top
+objectClass: pKICertificateTemplate
+cn: CodeSign
+objectGUID: template:codesign
+msPKI-Certificate-Name-Flag: 1
+msPKI-Enrollment-Flag: 0
+msPKI-RA-Signature: 0
+msPKI-Template-Schema-Version: 2
+pKIExtendedKeyUsage: 1.3.6.1.5.5.7.3.3
+msPKI-Certificate-Application-Policy: 1.3.6.1.5.5.7.3.3
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAQAQAABAAAABQA4AAABAAABAAAA
+ aMkQDvt40hGQ1ADAT3ncVQEFAAAAAAAFFQAAAAHKmjsCypo7A8qaO3gEAAA=
+
+dn: CN=WebServer,CN=Certificate Templates,CN=Public Key Services,CN=Services
+ ,CN=Configuration,DC=viveka,DC=lab
+objectClass: top
+objectClass: pKICertificateTemplate
+cn: WebServer
+objectGUID: template:web
+msPKI-Certificate-Name-Flag: 0
+msPKI-Enrollment-Flag: 0
+msPKI-RA-Signature: 0
+msPKI-Template-Schema-Version: 2
+pKIExtendedKeyUsage: 1.3.6.1.5.5.7.3.1
+msPKI-Certificate-Application-Policy: 1.3.6.1.5.5.7.3.1
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=DisabledOnly,CN=Certificate Templates,CN=Public Key Services,CN=Servi
+ ces,CN=Configuration,DC=viveka,DC=lab
+objectClass: top
+objectClass: pKICertificateTemplate
+cn: DisabledOnly
+objectGUID: template:disabled
+msPKI-Certificate-Name-Flag: 1
+msPKI-Enrollment-Flag: 0
+msPKI-RA-Signature: 0
+msPKI-Template-Schema-Version: 2
+pKIExtendedKeyUsage: 1.3.6.1.5.5.7.3.2
+msPKI-Certificate-Application-Policy: 1.3.6.1.5.5.7.3.2
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAQAQAABAAAABQA4AAABAAABAAAA
+ aMkQDvt40hGQ1ADAT3ncVQEFAAAAAAAFFQAAAAHKmjsCypo7A8qaO3cEAAA=
+
+dn: CN=AnyPurposeApproved,CN=Certificate Templates,CN=Public Key Services,CN
+ =Services,CN=Configuration,DC=viveka,DC=lab
+objectClass: top
+objectClass: pKICertificateTemplate
+cn: AnyPurposeApproved
+objectGUID: template:approved
+msPKI-Certificate-Name-Flag: 0
+msPKI-Enrollment-Flag: 2
+msPKI-RA-Signature: 0
+msPKI-Template-Schema-Version: 2
+pKIExtendedKeyUsage: 2.5.29.37.0
+msPKI-Certificate-Application-Policy: 2.5.29.37.0
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAQAQAABAAAABQA4AAABAAABAAAA
+ aMkQDvt40hGQ1ADAT3ncVQEFAAAAAAAFFQAAAAHKmjsCypo7A8qaO3YEAAA=
+
+dn: CN=VIVEKA-CA,CN=Enrollment Services,CN=Public Key Services,CN=Services,C
+ N=Configuration,DC=viveka,DC=lab
+objectClass: top
+objectClass: pKIEnrollmentService
+cn: VIVEKA-CA
+objectGUID: ca:main
+whenCreated: 20200101000000.0Z
+certificateTemplates: VulnUser
+certificateTemplates: AnyPurpose
+certificateTemplates: AgentTmpl
+certificateTemplates: OnBehalf
+certificateTemplates: WritableTmpl
+certificateTemplates: NoSecExt
+certificateTemplates: AMATemplate
+certificateTemplates: Schema1
+certificateTemplates: UserTemplate
+certificateTemplates: SecureUser
+certificateTemplates: CodeSign
+certificateTemplates: WebServer
+certificateTemplates: AnyPurposeApproved
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIALAABAAAAAAAkAAEAAAABBQAA
+ AAAABRUAAAABypo7AsqaOwPKmjttBAAA
+
+dn: CN=VIVEKA-CAX,CN=Enrollment Services,CN=Public Key Services,CN=Services,
+ CN=Configuration,DC=viveka,DC=lab
+objectClass: top
+objectClass: pKIEnrollmentService
+cn: VIVEKA-CAX
+objectGUID: ca:disabled
+userAccountControl: 2
+whenCreated: 20200101000000.0Z
+certificateTemplates: DisabledOnly
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA
+
+dn: CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configura
+ tion,DC=viveka,DC=lab
+objectClass: top
+objectClass: container
+cn: Certificate Templates
+objectGUID: container:certificate-templates
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIALAABAAAAAAAkAAAAABABBQAA
+ AAAABRUAAAABypo7AsqaOwPKmjtsBAAA
+
+dn: CN=LabPolicy,CN=OID,CN=Public Key Services,CN=Services,CN=Configuration,
+ DC=viveka,DC=lab
+objectClass: top
+objectClass: msPKI-Enterprise-OID
+cn: LabPolicy
+objectGUID: policy:labpolicy
+msPKI-Cert-Template-OID: 2.999.1.1
+msDS-OIDToGroupLink: CN=Domain Admins,CN=Users,DC=viveka,DC=lab
+nTSecurityDescriptor:: AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAABypo7AsqaO
+ wPKmjsAAgAAAQUAAAAAAAUVAAAAAcqaOwLKmjsDypo7AAIAAAIACAAAAAAA

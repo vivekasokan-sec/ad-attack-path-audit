@@ -1,0 +1,36 @@
+{
+  "description": "Hand-labelled findings for the Samba AD export in directory.ldif. Written from the accounts and security descriptors planted on VIVEKA-DC, not from the auditor. Stock Account Operators, DnsAdmins, Key Admins, and Enterprise Domain Controllers ACEs are not labelled. Baseline stock-ad-1 reports them as informational and measure excludes them. SYSTEM, Enterprise Domain Controllers, and the domain controller are Tier 0, so the ESC4 and ESC5 rows whose only writer is S-1-5-18 stay labelled false.",
+  "as_of": "2026-12-15T00:00:00Z",
+  "stale_days": 90,
+  "findings": [
+    {"rule": "KERBEROAST_PRIVILEGED", "object": "svc-sql@viveka.lab", "severity": "critical", "expected": true},
+    {"rule": "KERBEROAST_SERVICE", "object": "svc-web@viveka.lab", "severity": "medium", "expected": true},
+    {"rule": "ASREP_ROASTABLE", "object": "carol@viveka.lab", "severity": "medium", "expected": true},
+    {"rule": "ASREP_ROASTABLE", "object": "sam@viveka.lab", "severity": "high", "expected": true},
+    {"rule": "UNCONSTRAINED_DELEGATION", "object": "heidi@viveka.lab", "severity": "high", "expected": true},
+    {"rule": "CONSTRAINED_DELEGATION", "object": "ivan@viveka.lab", "severity": "critical", "expected": true},
+    {"rule": "CONSTRAINED_DELEGATION", "object": "legacy-deleg@viveka.lab", "severity": "high", "expected": true},
+    {"rule": "DANGEROUS_ACE", "object": "fiona@viveka.lab|genericall|administrator@viveka.lab", "severity": "critical", "expected": true},
+    {"rule": "DCSYNC", "object": "victor@viveka.lab", "severity": "critical", "expected": true},
+    {"rule": "STALE_PRIVILEGED", "object": "viveka.admin@viveka.lab", "severity": "high", "expected": true},
+    {"rule": "STALE_PRIVILEGED", "object": "svc-viveka-backup@viveka.lab", "severity": "medium", "expected": true},
+    {"rule": "ADCS_ESC1", "object": "vivekauser@viveka.lab", "severity": "critical", "expected": true},
+
+    {"rule": "KERBEROAST_SERVICE", "object": "bob@viveka.lab", "severity": "medium", "expected": false},
+    {"rule": "ASREP_ROASTABLE", "object": "asrep-disabled@viveka.lab", "severity": "medium", "expected": false},
+    {"rule": "DCSYNC", "object": "wendy@viveka.lab", "severity": "critical", "expected": false},
+    {"rule": "STALE_PRIVILEGED", "object": "newadmin@viveka.lab", "severity": "medium", "expected": false},
+    {"rule": "UNCONSTRAINED_DELEGATION", "object": "viveka-dc.viveka.lab", "severity": "high", "expected": false},
+    {"rule": "ADCS_ESC1", "object": "vivekausersafe@viveka.lab", "severity": "critical", "expected": false},
+    {"rule": "ADCS_ESC4", "object": "vivekauser@viveka.lab", "severity": "high", "expected": false},
+    {"rule": "ADCS_ESC4", "object": "vivekausersafe@viveka.lab", "severity": "high", "expected": false},
+    {"rule": "ADCS_ESC5", "object": "cn=aia,cn=public key services,cn=services,cn=configuration,dc=viveka,dc=lab", "severity": "high", "expected": false},
+    {"rule": "ADCS_ESC5", "object": "cn=cdp,cn=public key services,cn=services,cn=configuration,dc=viveka,dc=lab", "severity": "high", "expected": false},
+    {"rule": "ADCS_ESC5", "object": "cn=certificate templates,cn=public key services,cn=services,cn=configuration,dc=viveka,dc=lab", "severity": "high", "expected": false},
+    {"rule": "ADCS_ESC5", "object": "cn=certification authorities,cn=public key services,cn=services,cn=configuration,dc=viveka,dc=lab", "severity": "high", "expected": false},
+    {"rule": "ADCS_ESC5", "object": "cn=enrollment services,cn=public key services,cn=services,cn=configuration,dc=viveka,dc=lab", "severity": "high", "expected": false},
+    {"rule": "ADCS_ESC5", "object": "cn=kra,cn=public key services,cn=services,cn=configuration,dc=viveka,dc=lab", "severity": "high", "expected": false},
+    {"rule": "ADCS_ESC5", "object": "cn=public key services,cn=services,cn=configuration,dc=viveka,dc=lab", "severity": "high", "expected": false},
+    {"rule": "ADCS_ESC5", "object": "viveka-ca@viveka.lab", "severity": "high", "expected": false}
+  ]
+}

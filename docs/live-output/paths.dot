@@ -1,0 +1,18 @@
+digraph paths {
+  rankdir=LR;
+  n1 [label="carol@viveka.lab"];
+  n2 [label="domain admins@viveka.lab"];
+  n1 -> n2 [label="AdcsEscalation (ESC1)"];
+  n3 [label="fiona@viveka.lab"];
+  n4 [label="administrator@viveka.lab"];
+  n3 -> n4 [label="GenericAll"];
+  n5 [label="victor@viveka.lab"];
+  n6 [label="viveka.lab"];
+  n5 -> n6 [label="DCSync"];
+  n7 [label="ivan@viveka.lab"];
+  n8 [label="viveka-dc.viveka.lab"];
+  n7 -> n8 [label="AllowedToDelegate (protocol-transition)"];
+  n9 [label="legacy-deleg@viveka.lab"];
+  n8 [label="viveka-dc.viveka.lab"];
+  n9 -> n8 [label="AllowedToDelegate (existing-authentication)"];
+}

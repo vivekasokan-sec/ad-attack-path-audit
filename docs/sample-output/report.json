@@ -1,0 +1,1295 @@
+{
+  "tool": "ad-attack-path-audit",
+  "version": "0.1.2",
+  "authorized_use": "Authorized use only. Analyze exports from Active Directory environments you own or are explicitly authorized to assess. This tool does not collect data, authenticate, or contact a domain.",
+  "as_of": "2026-12-15T00:00:00+00:00",
+  "stale_days": 90,
+  "fail_on": "high",
+  "inputs": [
+    "samples/lab/bloodhound/certtemplates.json",
+    "samples/lab/bloodhound/computers.json",
+    "samples/lab/bloodhound/containers.json",
+    "samples/lab/bloodhound/domains.json",
+    "samples/lab/bloodhound/enterprisecas.json",
+    "samples/lab/bloodhound/groups.json",
+    "samples/lab/bloodhound/issuancepolicies.json",
+    "samples/lab/bloodhound/users.json"
+  ],
+  "warnings": [],
+  "summary": {
+    "objects": 86,
+    "tier0": 16,
+    "edges": 99,
+    "sources_with_paths": 24,
+    "findings": 35,
+    "default_review": 0,
+    "baseline": "stock-ad-1",
+    "baseline_version": "1",
+    "choke_approximated": false
+  },
+  "findings": [
+    {
+      "priority": 1,
+      "rule": "ADCS_ESC1",
+      "severity": "critical",
+      "object": "vulnuser@viveka.lab",
+      "title": "ESC1 certificate template: vulnuser@viveka.lab",
+      "summary": "contractors@viveka.lab can enroll vulnuser@viveka.lab. A published template lets a non-Tier-0 principal enroll, supply the subject, and obtain a client-authentication certificate without approval.",
+      "remediation": "Stop building the subject from the request, or remove client-authentication EKUs, or turn on manager approval. Restrict Enroll to a small group.",
+      "paths_cut": 4,
+      "attack": {
+        "technique": "T1649",
+        "name": "Steal or Forge Authentication Certificates",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1649/"
+      },
+      "evidence": {
+        "object": "vulnuser@viveka.lab",
+        "principals": [
+          "contractors@viveka.lab"
+        ],
+        "schema_version": 2,
+        "ekus": [
+          "1.3.6.1.5.5.7.3.2"
+        ]
+      },
+      "source": "samples/lab/bloodhound/certtemplates.json"
+    },
+    {
+      "priority": 2,
+      "rule": "CHOKEPOINT",
+      "severity": "high",
+      "object": "contractors@viveka.lab|adcsescalation|domain admins@viveka.lab|esc1",
+      "title": "Choke point: contractors@viveka.lab -AdcsEscalation (ESC1)-> domain admins@viveka.lab",
+      "summary": "Removing AdcsEscalation (ESC1) from contractors@viveka.lab to domain admins@viveka.lab disconnects 4 principals from Tier 0.",
+      "remediation": "Remove the relationship, then re-run the audit and confirm the disconnected principals no longer have a path.",
+      "paths_cut": 4,
+      "attack": {
+        "technique": "T1649",
+        "name": "Steal or Forge Authentication Certificates",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1649/"
+      },
+      "evidence": {
+        "source": "contractors@viveka.lab",
+        "target": "domain admins@viveka.lab",
+        "kind": "AdcsEscalation",
+        "detail": "ESC1",
+        "disconnects": 4,
+        "on_shortest_paths": 4
+      },
+      "source": ""
+    },
+    {
+      "priority": 3,
+      "rule": "DANGEROUS_ACE",
+      "severity": "critical",
+      "object": "helpdesk-admins@viveka.lab|genericall|domain admins@viveka.lab",
+      "title": "GenericAll on domain admins@viveka.lab",
+      "summary": "helpdesk-admins@viveka.lab holds GenericAll on domain admins@viveka.lab. That right is enough to take control of the target or to rewrite its access.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 3,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "helpdesk-admins@viveka.lab",
+        "right": "GenericAll",
+        "target": "domain admins@viveka.lab",
+        "inherited": false
+      },
+      "source": "samples/lab/bloodhound/groups.json"
+    },
+    {
+      "priority": 4,
+      "rule": "CHOKEPOINT",
+      "severity": "high",
+      "object": "helpdesk-admins@viveka.lab|genericall|domain admins@viveka.lab|",
+      "title": "Choke point: helpdesk-admins@viveka.lab -GenericAll-> domain admins@viveka.lab",
+      "summary": "Removing GenericAll from helpdesk-admins@viveka.lab to domain admins@viveka.lab disconnects 3 principals from Tier 0.",
+      "remediation": "Remove the relationship, then re-run the audit and confirm the disconnected principals no longer have a path.",
+      "paths_cut": 3,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "source": "helpdesk-admins@viveka.lab",
+        "target": "domain admins@viveka.lab",
+        "kind": "GenericAll",
+        "detail": "",
+        "disconnects": 3,
+        "on_shortest_paths": 3
+      },
+      "source": ""
+    },
+    {
+      "priority": 5,
+      "rule": "ADCS_ESC13",
+      "severity": "critical",
+      "object": "amatemplate@viveka.lab",
+      "title": "ESC13 issuance-policy group link: amatemplate@viveka.lab",
+      "summary": "ama-user@viveka.lab can enroll amatemplate@viveka.lab, whose issuance policy links authentication to domain admins@viveka.lab.",
+      "remediation": "Remove the msDS-OIDToGroupLink from the issuance policy, or restrict enrollment and require approval on that template.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1649",
+        "name": "Steal or Forge Authentication Certificates",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1649/"
+      },
+      "evidence": {
+        "object": "amatemplate@viveka.lab",
+        "principals": [
+          "ama-user@viveka.lab"
+        ],
+        "group": "domain admins@viveka.lab",
+        "oid": "2.999.1.1"
+      },
+      "source": "samples/lab/bloodhound/certtemplates.json"
+    },
+    {
+      "priority": 6,
+      "rule": "ADCS_ESC2",
+      "severity": "critical",
+      "object": "anypurpose@viveka.lab",
+      "title": "ESC2 certificate template: anypurpose@viveka.lab",
+      "summary": "pete@viveka.lab can enroll anypurpose@viveka.lab. A published template has the Any Purpose EKU or no EKU restriction and is open to a non-Tier-0 principal.",
+      "remediation": "Set only the EKUs the service needs. Restrict Enroll or require manager approval.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1649",
+        "name": "Steal or Forge Authentication Certificates",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1649/"
+      },
+      "evidence": {
+        "object": "anypurpose@viveka.lab",
+        "principals": [
+          "pete@viveka.lab"
+        ],
+        "schema_version": 2,
+        "ekus": [
+          "2.5.29.37.0"
+        ]
+      },
+      "source": "samples/lab/bloodhound/certtemplates.json"
+    },
+    {
+      "priority": 7,
+      "rule": "ADCS_ESC3",
+      "severity": "critical",
+      "object": "agenttmpl@viveka.lab",
+      "title": "ESC3 enrollment agent template: agenttmpl@viveka.lab",
+      "summary": "agent-enroll@viveka.lab can enroll agenttmpl@viveka.lab. A non-Tier-0 principal can enroll a Certificate Request Agent certificate.",
+      "remediation": "Restrict enrollment of the agent template and require manager approval. On the CA, limit enrollment agents to named accounts and templates.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1649",
+        "name": "Steal or Forge Authentication Certificates",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1649/"
+      },
+      "evidence": {
+        "object": "agenttmpl@viveka.lab",
+        "principals": [
+          "agent-enroll@viveka.lab"
+        ],
+        "schema_version": 2,
+        "ekus": [
+          "1.3.6.1.4.1.311.20.2.1"
+        ],
+        "on_behalf_template": "onbehalf@viveka.lab"
+      },
+      "source": "samples/lab/bloodhound/certtemplates.json"
+    },
+    {
+      "priority": 8,
+      "rule": "ADCS_ESC7",
+      "severity": "critical",
+      "object": "viveka-ca@viveka.lab",
+      "title": "ESC7 CA control: viveka-ca@viveka.lab",
+      "summary": "ca-operator@viveka.lab has ManageCA on viveka-ca@viveka.lab.",
+      "remediation": "Remove Manage CA and Manage certificates from everyone except a small Tier 0 PKI group.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1649",
+        "name": "Steal or Forge Authentication Certificates",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1649/"
+      },
+      "evidence": {
+        "object": "viveka-ca@viveka.lab",
+        "principals": [
+          "ca-operator@viveka.lab"
+        ],
+        "right": "ManageCA"
+      },
+      "source": "samples/lab/bloodhound/enterprisecas.json"
+    },
+    {
+      "priority": 9,
+      "rule": "CONSTRAINED_DELEGATION",
+      "severity": "critical",
+      "object": "ivan@viveka.lab",
+      "title": "Constrained delegation: ivan@viveka.lab",
+      "summary": "ivan@viveka.lab may delegate to cifs/VIVEKA-DC.viveka.lab. An account may delegate to a Tier 0 service, or may use protocol transition.",
+      "remediation": "Remove Tier 0 service names from msDS-AllowedToDelegateTo and clear 'Use any authentication protocol' (trustedToAuthForDelegation) unless a reviewed design requires it.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1558",
+        "name": "Steal or Forge Kerberos Tickets",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1558/"
+      },
+      "evidence": {
+        "account": "ivan@viveka.lab",
+        "protocol_transition": true,
+        "tier0_targets": [
+          "cifs/VIVEKA-DC.viveka.lab"
+        ],
+        "other_targets": [],
+        "unresolved": []
+      },
+      "source": "samples/lab/bloodhound/users.json"
+    },
+    {
+      "priority": 10,
+      "rule": "CONSTRAINED_DELEGATION",
+      "severity": "critical",
+      "object": "viveka-sql.viveka.lab",
+      "title": "Constrained delegation: viveka-sql.viveka.lab",
+      "summary": "viveka-sql.viveka.lab may delegate to cifs/VIVEKA-DC.viveka.lab, ldap/VIVEKA-DC.viveka.lab. An account may delegate to a Tier 0 service, or may use protocol transition.",
+      "remediation": "Remove Tier 0 service names from msDS-AllowedToDelegateTo and clear 'Use any authentication protocol' (trustedToAuthForDelegation) unless a reviewed design requires it.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1558",
+        "name": "Steal or Forge Kerberos Tickets",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1558/"
+      },
+      "evidence": {
+        "account": "viveka-sql.viveka.lab",
+        "protocol_transition": true,
+        "tier0_targets": [
+          "cifs/VIVEKA-DC.viveka.lab",
+          "ldap/VIVEKA-DC.viveka.lab"
+        ],
+        "other_targets": [],
+        "unresolved": []
+      },
+      "source": "samples/lab/bloodhound/computers.json"
+    },
+    {
+      "priority": 11,
+      "rule": "DANGEROUS_ACE",
+      "severity": "critical",
+      "object": "fiona@viveka.lab|forcechangepassword|administrator@viveka.lab",
+      "title": "ForceChangePassword on administrator@viveka.lab",
+      "summary": "fiona@viveka.lab holds ForceChangePassword on administrator@viveka.lab. That right is enough to take control of the target or to rewrite its access.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "fiona@viveka.lab",
+        "right": "ForceChangePassword",
+        "target": "administrator@viveka.lab",
+        "inherited": false
+      },
+      "source": "samples/lab/bloodhound/users.json"
+    },
+    {
+      "priority": 12,
+      "rule": "DANGEROUS_ACE",
+      "severity": "critical",
+      "object": "frank@viveka.lab|genericall|domain admins@viveka.lab",
+      "title": "GenericAll on domain admins@viveka.lab",
+      "summary": "frank@viveka.lab holds GenericAll on domain admins@viveka.lab. That right is enough to take control of the target or to rewrite its access.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "frank@viveka.lab",
+        "right": "GenericAll",
+        "target": "domain admins@viveka.lab",
+        "inherited": false
+      },
+      "source": "samples/lab/bloodhound/groups.json"
+    },
+    {
+      "priority": 13,
+      "rule": "DANGEROUS_ACE",
+      "severity": "critical",
+      "object": "grace@viveka.lab|writedacl|svc-sql@viveka.lab",
+      "title": "WriteDacl on svc-sql@viveka.lab",
+      "summary": "grace@viveka.lab holds WriteDacl on svc-sql@viveka.lab. That right is enough to take control of the target or to rewrite its access.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "grace@viveka.lab",
+        "right": "WriteDacl",
+        "target": "svc-sql@viveka.lab",
+        "inherited": false
+      },
+      "source": "samples/lab/bloodhound/users.json"
+    },
+    {
+      "priority": 14,
+      "rule": "DANGEROUS_ACE",
+      "severity": "critical",
+      "object": "rbcd-writer@viveka.lab|addallowedtoact|viveka-dc.viveka.lab",
+      "title": "AddAllowedToAct on viveka-dc.viveka.lab",
+      "summary": "rbcd-writer@viveka.lab holds AddAllowedToAct on viveka-dc.viveka.lab. That right is enough to take control of the target or to rewrite its access.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "rbcd-writer@viveka.lab",
+        "right": "AddAllowedToAct",
+        "target": "viveka-dc.viveka.lab",
+        "inherited": false
+      },
+      "source": "samples/lab/bloodhound/computers.json"
+    },
+    {
+      "priority": 15,
+      "rule": "DANGEROUS_ACE",
+      "severity": "critical",
+      "object": "yara@viveka.lab|writeowner|enterprise admins@viveka.lab",
+      "title": "WriteOwner on enterprise admins@viveka.lab",
+      "summary": "yara@viveka.lab holds WriteOwner on enterprise admins@viveka.lab. That right is enough to take control of the target or to rewrite its access.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "yara@viveka.lab",
+        "right": "WriteOwner",
+        "target": "enterprise admins@viveka.lab",
+        "inherited": false
+      },
+      "source": "samples/lab/bloodhound/groups.json"
+    },
+    {
+      "priority": 16,
+      "rule": "DCSYNC",
+      "severity": "critical",
+      "object": "victor@viveka.lab",
+      "title": "Directory replication rights: victor@viveka.lab",
+      "summary": "victor@viveka.lab holds Replicating Directory Changes and Replicating Directory Changes All on viveka.lab.",
+      "remediation": "Remove Replicating Directory Changes All from the principal. Leave replication rights with domain controller accounts and reviewed directory-synchronization identities only.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1003.006",
+        "name": "OS Credential Dumping: DCSync",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1003/006/"
+      },
+      "evidence": {
+        "principal": "victor@viveka.lab",
+        "domain": "viveka.lab"
+      },
+      "source": "samples/lab/bloodhound/domains.json"
+    },
+    {
+      "priority": 17,
+      "rule": "RBCD_DELEGATION",
+      "severity": "critical",
+      "object": "viveka-dc.viveka.lab",
+      "title": "Resource-based constrained delegation: viveka-dc.viveka.lab",
+      "summary": "viveka-cl1.viveka.lab can act on behalf of viveka-dc.viveka.lab. msDS-AllowedToActOnBehalfOfOtherIdentity lists a principal that is not Tier 0.",
+      "remediation": "Clear that attribute on the target computer, or replace the entry with an approved principal. Treat an entry on a domain controller as a Tier 0 incident.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "target": "viveka-dc.viveka.lab",
+        "principals": [
+          "viveka-cl1.viveka.lab"
+        ]
+      },
+      "source": "samples/lab/bloodhound/computers.json"
+    },
+    {
+      "priority": 18,
+      "rule": "ADCS_ESC15",
+      "severity": "high",
+      "object": "schema1@viveka.lab",
+      "title": "ESC15 schema-version-1 subject supply: schema1@viveka.lab",
+      "summary": "legacy-enroll@viveka.lab can enroll schema1@viveka.lab. A schema version 1 template lets the enrollee supply the subject. On a CA without the November 2024 update this is CVE-2024-49019 (EKUwu).",
+      "remediation": "Install the November 2024 CA update or later, clear 'Supply in the request', and restrict Enroll. This audit cannot see the CA patch level.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1649",
+        "name": "Steal or Forge Authentication Certificates",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1649/"
+      },
+      "evidence": {
+        "object": "schema1@viveka.lab",
+        "principals": [
+          "legacy-enroll@viveka.lab"
+        ],
+        "schema_version": 1,
+        "ekus": [
+          "1.3.6.1.5.5.7.3.1"
+        ]
+      },
+      "source": "samples/lab/bloodhound/certtemplates.json"
+    },
+    {
+      "priority": 19,
+      "rule": "ADCS_ESC4",
+      "severity": "high",
+      "object": "writabletmpl@viveka.lab",
+      "title": "ESC4 template control: writabletmpl@viveka.lab",
+      "summary": "peggy@viveka.lab can control writabletmpl@viveka.lab. A non-Tier-0 principal can modify a certificate template.",
+      "remediation": "Remove GenericAll, GenericWrite, WriteDacl, WriteOwner, and ownership from non-PKI administrators on the template.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1649",
+        "name": "Steal or Forge Authentication Certificates",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1649/"
+      },
+      "evidence": {
+        "object": "writabletmpl@viveka.lab",
+        "principals": [
+          "peggy@viveka.lab"
+        ],
+        "schema_version": 2,
+        "ekus": [
+          "1.3.6.1.5.5.7.3.1"
+        ]
+      },
+      "source": "samples/lab/bloodhound/certtemplates.json"
+    },
+    {
+      "priority": 20,
+      "rule": "ADCS_ESC5",
+      "severity": "high",
+      "object": "cn=certificate templates,cn=public key services,cn=services,cn=configuration,dc=viveka,dc=lab",
+      "title": "ESC5 PKI object control: cn=certificate templates,cn=public key services,cn=services,cn=configuration,dc=viveka,dc=lab",
+      "summary": "pki-writer@viveka.lab can control cn=certificate templates,cn=public key services,cn=services,cn=configuration,dc=viveka,dc=lab. A non-Tier-0 principal can modify a PKI container or CA object outside the CA manager roles.",
+      "remediation": "Restore ownership and write access on Public Key Services objects to Tier 0 PKI administrators.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1649",
+        "name": "Steal or Forge Authentication Certificates",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1649/"
+      },
+      "evidence": {
+        "object": "cn=certificate templates,cn=public key services,cn=services,cn=configuration,dc=viveka,dc=lab",
+        "principals": [
+          "pki-writer@viveka.lab"
+        ],
+        "schema_version": null,
+        "ekus": null
+      },
+      "source": "samples/lab/bloodhound/containers.json"
+    },
+    {
+      "priority": 21,
+      "rule": "CONSTRAINED_DELEGATION",
+      "severity": "high",
+      "object": "legacy-deleg@viveka.lab",
+      "title": "Constrained delegation: legacy-deleg@viveka.lab",
+      "summary": "legacy-deleg@viveka.lab may delegate to cifs/VIVEKA-DC.viveka.lab. An account may delegate to a Tier 0 service, or may use protocol transition.",
+      "remediation": "Remove Tier 0 service names from msDS-AllowedToDelegateTo and clear 'Use any authentication protocol' (trustedToAuthForDelegation) unless a reviewed design requires it.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1558",
+        "name": "Steal or Forge Kerberos Tickets",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1558/"
+      },
+      "evidence": {
+        "account": "legacy-deleg@viveka.lab",
+        "protocol_transition": false,
+        "tier0_targets": [
+          "cifs/VIVEKA-DC.viveka.lab"
+        ],
+        "other_targets": [],
+        "unresolved": []
+      },
+      "source": "samples/lab/bloodhound/users.json"
+    },
+    {
+      "priority": 22,
+      "rule": "KERBEROAST_PRIVILEGED",
+      "severity": "critical",
+      "object": "svc-sql@viveka.lab",
+      "title": "Kerberoastable privileged account: svc-sql@viveka.lab",
+      "summary": "svc-sql@viveka.lab is enabled and has service principal names. An enabled user account has a service principal name and is Tier 0 or otherwise privileged.",
+      "remediation": "Remove the SPN if a computer account or group managed service account can host the service. If the SPN has to stay, remove the account from privileged groups and use a long random password held in a vault, or move the service to a group managed service account.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1558.003",
+        "name": "Steal or Forge Kerberos Tickets: Kerberoasting",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1558/003/"
+      },
+      "evidence": {
+        "account": "svc-sql@viveka.lab",
+        "spns": [
+          "MSSQLSvc/viveka-sql.viveka.lab"
+        ],
+        "privileged": true
+      },
+      "source": "samples/lab/bloodhound/users.json"
+    },
+    {
+      "priority": 23,
+      "rule": "ADCS_ESC14",
+      "severity": "high",
+      "object": "mapped-admin@viveka.lab",
+      "title": "ESC14 weak explicit certificate mapping: mapped-admin@viveka.lab",
+      "summary": "mapped-admin@viveka.lab has a subject-only or RFC822 altSecurityIdentities mapping.",
+      "remediation": "Replace weak explicit mappings with issuer-and-serial, SKI, or SHA1 public-key mappings. Remove mappings that are no longer required.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1649",
+        "name": "Steal or Forge Authentication Certificates",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1649/"
+      },
+      "evidence": {
+        "object": "mapped-admin@viveka.lab",
+        "mappings": [
+          "X509:<S>CN=Administrator"
+        ]
+      },
+      "source": "samples/lab/bloodhound/users.json"
+    },
+    {
+      "priority": 24,
+      "rule": "ADCS_ESC9",
+      "severity": "high",
+      "object": "nosecext@viveka.lab",
+      "title": "ESC9 security extension disabled: nosecext@viveka.lab",
+      "summary": "sidext-user@viveka.lab can enroll nosecext@viveka.lab. A published authentication template sets CT_FLAG_NO_SECURITY_EXTENSION, so issued certificates omit the SID security extension.",
+      "remediation": "Clear CT_FLAG_NO_SECURITY_EXTENSION. Keep strong certificate binding enforced on domain controllers.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1649",
+        "name": "Steal or Forge Authentication Certificates",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1649/"
+      },
+      "evidence": {
+        "object": "nosecext@viveka.lab",
+        "principals": [
+          "sidext-user@viveka.lab"
+        ],
+        "schema_version": 2,
+        "ekus": [
+          "1.3.6.1.5.5.7.3.2"
+        ]
+      },
+      "source": "samples/lab/bloodhound/certtemplates.json"
+    },
+    {
+      "priority": 25,
+      "rule": "ASREP_ROASTABLE",
+      "severity": "high",
+      "object": "sam@viveka.lab",
+      "title": "AS-REP roastable account: sam@viveka.lab",
+      "summary": "sam@viveka.lab does not require Kerberos pre-authentication. An enabled user does not require Kerberos pre-authentication.",
+      "remediation": "Clear 'Do not require Kerberos preauthentication' on the account. Keep pre-authentication enabled unless a specific legacy client has been confirmed to require the exception.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1558.004",
+        "name": "Steal or Forge Kerberos Tickets: AS-REP Roasting",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1558/004/"
+      },
+      "evidence": {
+        "account": "sam@viveka.lab",
+        "privileged": true
+      },
+      "source": "samples/lab/bloodhound/users.json"
+    },
+    {
+      "priority": 26,
+      "rule": "STALE_PRIVILEGED",
+      "severity": "high",
+      "object": "oldadmin@viveka.lab",
+      "title": "Stale privileged account: oldadmin@viveka.lab",
+      "summary": "oldadmin@viveka.lab is enabled and privileged, with no authentication in 426 days.",
+      "remediation": "Disable the account and remove it from privileged groups. Confirm with the owner before deleting it.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1078.002",
+        "name": "Valid Accounts: Domain Accounts",
+        "tactic": "Stealth, Persistence, Privilege Escalation, Initial Access",
+        "url": "https://attack.mitre.org/techniques/T1078/002/"
+      },
+      "evidence": {
+        "account": "oldadmin@viveka.lab",
+        "age_days": 426,
+        "threshold_days": 90
+      },
+      "source": "samples/lab/bloodhound/users.json"
+    },
+    {
+      "priority": 27,
+      "rule": "STALE_PRIVILEGED",
+      "severity": "high",
+      "object": "viveka.admin@viveka.lab",
+      "title": "Stale privileged account: viveka.admin@viveka.lab",
+      "summary": "viveka.admin@viveka.lab is enabled and privileged, with no authentication in 212 days.",
+      "remediation": "Disable the account and remove it from privileged groups. Confirm with the owner before deleting it.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1078.002",
+        "name": "Valid Accounts: Domain Accounts",
+        "tactic": "Stealth, Persistence, Privilege Escalation, Initial Access",
+        "url": "https://attack.mitre.org/techniques/T1078/002/"
+      },
+      "evidence": {
+        "account": "viveka.admin@viveka.lab",
+        "age_days": 212,
+        "threshold_days": 90
+      },
+      "source": "samples/lab/bloodhound/users.json"
+    },
+    {
+      "priority": 28,
+      "rule": "UNCONSTRAINED_DELEGATION",
+      "severity": "high",
+      "object": "heidi@viveka.lab",
+      "title": "Unconstrained delegation: heidi@viveka.lab",
+      "summary": "heidi@viveka.lab is trusted for unconstrained Kerberos delegation. A non-domain-controller account is trusted for delegation to any service.",
+      "remediation": "Disable unconstrained delegation. Use constrained delegation without protocol transition only where a named service must receive delegated credentials. Domain controllers are excluded because they require this flag.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1558",
+        "name": "Steal or Forge Kerberos Tickets",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1558/"
+      },
+      "evidence": {
+        "account": "heidi@viveka.lab",
+        "kind": "user"
+      },
+      "source": "samples/lab/bloodhound/users.json"
+    },
+    {
+      "priority": 29,
+      "rule": "UNCONSTRAINED_DELEGATION",
+      "severity": "high",
+      "object": "viveka-fts.viveka.lab",
+      "title": "Unconstrained delegation: viveka-fts.viveka.lab",
+      "summary": "viveka-fts.viveka.lab is trusted for unconstrained Kerberos delegation. A non-domain-controller account is trusted for delegation to any service.",
+      "remediation": "Disable unconstrained delegation. Use constrained delegation without protocol transition only where a named service must receive delegated credentials. Domain controllers are excluded because they require this flag.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1558",
+        "name": "Steal or Forge Kerberos Tickets",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1558/"
+      },
+      "evidence": {
+        "account": "viveka-fts.viveka.lab",
+        "kind": "computer"
+      },
+      "source": "samples/lab/bloodhound/computers.json"
+    },
+    {
+      "priority": 30,
+      "rule": "ASREP_ROASTABLE",
+      "severity": "medium",
+      "object": "carol@viveka.lab",
+      "title": "AS-REP roastable account: carol@viveka.lab",
+      "summary": "carol@viveka.lab does not require Kerberos pre-authentication. An enabled user does not require Kerberos pre-authentication.",
+      "remediation": "Clear 'Do not require Kerberos preauthentication' on the account. Keep pre-authentication enabled unless a specific legacy client has been confirmed to require the exception.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1558.004",
+        "name": "Steal or Forge Kerberos Tickets: AS-REP Roasting",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1558/004/"
+      },
+      "evidence": {
+        "account": "carol@viveka.lab",
+        "privileged": false
+      },
+      "source": "samples/lab/bloodhound/users.json"
+    },
+    {
+      "priority": 31,
+      "rule": "CONSTRAINED_DELEGATION",
+      "severity": "medium",
+      "object": "viveka-dlg.viveka.lab",
+      "title": "Constrained delegation: viveka-dlg.viveka.lab",
+      "summary": "viveka-dlg.viveka.lab may delegate to http/viveka-web.viveka.lab. An account may delegate to a Tier 0 service, or may use protocol transition.",
+      "remediation": "Remove Tier 0 service names from msDS-AllowedToDelegateTo and clear 'Use any authentication protocol' (trustedToAuthForDelegation) unless a reviewed design requires it.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1558",
+        "name": "Steal or Forge Kerberos Tickets",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1558/"
+      },
+      "evidence": {
+        "account": "viveka-dlg.viveka.lab",
+        "protocol_transition": true,
+        "tier0_targets": [],
+        "other_targets": [
+          "http/viveka-web.viveka.lab"
+        ],
+        "unresolved": []
+      },
+      "source": "samples/lab/bloodhound/computers.json"
+    },
+    {
+      "priority": 32,
+      "rule": "DANGEROUS_ACE",
+      "severity": "medium",
+      "object": "uma@viveka.lab|allextendedrights|carol@viveka.lab",
+      "title": "AllExtendedRights on carol@viveka.lab",
+      "summary": "uma@viveka.lab holds AllExtendedRights on carol@viveka.lab. That right is enough to take control of the target or to rewrite its access.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "uma@viveka.lab",
+        "right": "AllExtendedRights",
+        "target": "carol@viveka.lab",
+        "inherited": false
+      },
+      "source": "samples/lab/bloodhound/users.json"
+    },
+    {
+      "priority": 33,
+      "rule": "KERBEROAST_SERVICE",
+      "severity": "medium",
+      "object": "svc-web@viveka.lab",
+      "title": "Kerberoastable service account: svc-web@viveka.lab",
+      "summary": "svc-web@viveka.lab is enabled and has service principal names. An enabled user account has a service principal name. Any domain user can obtain a service ticket for it.",
+      "remediation": "Prefer a group managed service account or a computer account. If a user account must keep the SPN, use a long random password and keep the account out of privileged groups.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1558.003",
+        "name": "Steal or Forge Kerberos Tickets: Kerberoasting",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1558/003/"
+      },
+      "evidence": {
+        "account": "svc-web@viveka.lab",
+        "spns": [
+          "HTTP/viveka-web.viveka.lab"
+        ],
+        "privileged": false
+      },
+      "source": "samples/lab/bloodhound/users.json"
+    },
+    {
+      "priority": 34,
+      "rule": "RBCD_DELEGATION",
+      "severity": "medium",
+      "object": "viveka-cl2.viveka.lab",
+      "title": "Resource-based constrained delegation: viveka-cl2.viveka.lab",
+      "summary": "viveka-cl1.viveka.lab can act on behalf of viveka-cl2.viveka.lab. msDS-AllowedToActOnBehalfOfOtherIdentity lists a principal that is not Tier 0.",
+      "remediation": "Clear that attribute on the target computer, or replace the entry with an approved principal. Treat an entry on a domain controller as a Tier 0 incident.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "target": "viveka-cl2.viveka.lab",
+        "principals": [
+          "viveka-cl1.viveka.lab"
+        ]
+      },
+      "source": "samples/lab/bloodhound/computers.json"
+    },
+    {
+      "priority": 35,
+      "rule": "STALE_PRIVILEGED",
+      "severity": "medium",
+      "object": "svc-viveka-backup@viveka.lab",
+      "title": "Stale privileged account: svc-viveka-backup@viveka.lab",
+      "summary": "svc-viveka-backup@viveka.lab is enabled and privileged, with no authentication in 182 days.",
+      "remediation": "Disable the account and remove it from privileged groups. Confirm with the owner before deleting it.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1078.002",
+        "name": "Valid Accounts: Domain Accounts",
+        "tactic": "Stealth, Persistence, Privilege Escalation, Initial Access",
+        "url": "https://attack.mitre.org/techniques/T1078/002/"
+      },
+      "evidence": {
+        "account": "svc-viveka-backup@viveka.lab",
+        "age_days": 182,
+        "threshold_days": 90
+      },
+      "source": "samples/lab/bloodhound/users.json"
+    }
+  ],
+  "choke_points": [
+    {
+      "source": "contractors@viveka.lab",
+      "target": "domain admins@viveka.lab",
+      "kind": "AdcsEscalation",
+      "detail": "ESC1",
+      "disconnects": 4,
+      "on_shortest_paths": 4
+    },
+    {
+      "source": "helpdesk-admins@viveka.lab",
+      "target": "domain admins@viveka.lab",
+      "kind": "GenericAll",
+      "detail": "",
+      "disconnects": 3,
+      "on_shortest_paths": 3
+    }
+  ],
+  "paths": [
+    {
+      "source": "ama-user@viveka.lab",
+      "target": "domain admins@viveka.lab",
+      "hops": 1,
+      "cost": 2,
+      "steps": [
+        {
+          "from": "ama-user@viveka.lab",
+          "to": "domain admins@viveka.lab",
+          "kind": "AdcsEscalation",
+          "detail": "ESC13"
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "ca-operator@viveka.lab",
+      "target": "viveka-ca@viveka.lab",
+      "hops": 1,
+      "cost": 2,
+      "steps": [
+        {
+          "from": "ca-operator@viveka.lab",
+          "to": "viveka-ca@viveka.lab",
+          "kind": "ManageCA",
+          "detail": ""
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "fiona@viveka.lab",
+      "target": "administrator@viveka.lab",
+      "hops": 1,
+      "cost": 2,
+      "steps": [
+        {
+          "from": "fiona@viveka.lab",
+          "to": "administrator@viveka.lab",
+          "kind": "ForceChangePassword",
+          "detail": ""
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "frank@viveka.lab",
+      "target": "domain admins@viveka.lab",
+      "hops": 1,
+      "cost": 2,
+      "steps": [
+        {
+          "from": "frank@viveka.lab",
+          "to": "domain admins@viveka.lab",
+          "kind": "GenericAll",
+          "detail": ""
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "pete@viveka.lab",
+      "target": "domain admins@viveka.lab",
+      "hops": 1,
+      "cost": 2,
+      "steps": [
+        {
+          "from": "pete@viveka.lab",
+          "to": "domain admins@viveka.lab",
+          "kind": "AdcsEscalation",
+          "detail": "ESC2"
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "victor@viveka.lab",
+      "target": "viveka.lab",
+      "hops": 1,
+      "cost": 2,
+      "steps": [
+        {
+          "from": "victor@viveka.lab",
+          "to": "viveka.lab",
+          "kind": "DCSync",
+          "detail": ""
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "agent-enroll@viveka.lab",
+      "target": "domain admins@viveka.lab",
+      "hops": 1,
+      "cost": 3,
+      "steps": [
+        {
+          "from": "agent-enroll@viveka.lab",
+          "to": "domain admins@viveka.lab",
+          "kind": "AdcsEscalation",
+          "detail": "ESC3"
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "grace@viveka.lab",
+      "target": "svc-sql@viveka.lab",
+      "hops": 1,
+      "cost": 3,
+      "steps": [
+        {
+          "from": "grace@viveka.lab",
+          "to": "svc-sql@viveka.lab",
+          "kind": "WriteDacl",
+          "detail": ""
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "ivan@viveka.lab",
+      "target": "viveka-dc.viveka.lab",
+      "hops": 1,
+      "cost": 3,
+      "steps": [
+        {
+          "from": "ivan@viveka.lab",
+          "to": "viveka-dc.viveka.lab",
+          "kind": "AllowedToDelegate",
+          "detail": "protocol-transition"
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "peggy@viveka.lab",
+      "target": "domain admins@viveka.lab",
+      "hops": 1,
+      "cost": 3,
+      "steps": [
+        {
+          "from": "peggy@viveka.lab",
+          "to": "domain admins@viveka.lab",
+          "kind": "AdcsEscalation",
+          "detail": "ESC4"
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "pki-writer@viveka.lab",
+      "target": "domain admins@viveka.lab",
+      "hops": 1,
+      "cost": 3,
+      "steps": [
+        {
+          "from": "pki-writer@viveka.lab",
+          "to": "domain admins@viveka.lab",
+          "kind": "AdcsEscalation",
+          "detail": "ESC5"
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "rbcd-writer@viveka.lab",
+      "target": "viveka-dc.viveka.lab",
+      "hops": 1,
+      "cost": 3,
+      "steps": [
+        {
+          "from": "rbcd-writer@viveka.lab",
+          "to": "viveka-dc.viveka.lab",
+          "kind": "AddAllowedToAct",
+          "detail": ""
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "viveka-cl1.viveka.lab",
+      "target": "viveka-dc.viveka.lab",
+      "hops": 1,
+      "cost": 3,
+      "steps": [
+        {
+          "from": "viveka-cl1.viveka.lab",
+          "to": "viveka-dc.viveka.lab",
+          "kind": "AllowedToAct",
+          "detail": ""
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "viveka-sql.viveka.lab",
+      "target": "viveka-dc.viveka.lab",
+      "hops": 1,
+      "cost": 3,
+      "steps": [
+        {
+          "from": "viveka-sql.viveka.lab",
+          "to": "viveka-dc.viveka.lab",
+          "kind": "AllowedToDelegate",
+          "detail": "protocol-transition"
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "yara@viveka.lab",
+      "target": "enterprise admins@viveka.lab",
+      "hops": 1,
+      "cost": 3,
+      "steps": [
+        {
+          "from": "yara@viveka.lab",
+          "to": "enterprise admins@viveka.lab",
+          "kind": "WriteOwner",
+          "detail": ""
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "c1@viveka.lab",
+      "target": "domain admins@viveka.lab",
+      "hops": 2,
+      "cost": 3,
+      "steps": [
+        {
+          "from": "c1@viveka.lab",
+          "to": "contractors@viveka.lab",
+          "kind": "MemberOf",
+          "detail": ""
+        },
+        {
+          "from": "contractors@viveka.lab",
+          "to": "domain admins@viveka.lab",
+          "kind": "AdcsEscalation",
+          "detail": "ESC1"
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "c2@viveka.lab",
+      "target": "domain admins@viveka.lab",
+      "hops": 2,
+      "cost": 3,
+      "steps": [
+        {
+          "from": "c2@viveka.lab",
+          "to": "contractors@viveka.lab",
+          "kind": "MemberOf",
+          "detail": ""
+        },
+        {
+          "from": "contractors@viveka.lab",
+          "to": "domain admins@viveka.lab",
+          "kind": "AdcsEscalation",
+          "detail": "ESC1"
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "c3@viveka.lab",
+      "target": "domain admins@viveka.lab",
+      "hops": 2,
+      "cost": 3,
+      "steps": [
+        {
+          "from": "c3@viveka.lab",
+          "to": "contractors@viveka.lab",
+          "kind": "MemberOf",
+          "detail": ""
+        },
+        {
+          "from": "contractors@viveka.lab",
+          "to": "domain admins@viveka.lab",
+          "kind": "AdcsEscalation",
+          "detail": "ESC1"
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "c4@viveka.lab",
+      "target": "domain admins@viveka.lab",
+      "hops": 2,
+      "cost": 3,
+      "steps": [
+        {
+          "from": "c4@viveka.lab",
+          "to": "contractors@viveka.lab",
+          "kind": "MemberOf",
+          "detail": ""
+        },
+        {
+          "from": "contractors@viveka.lab",
+          "to": "domain admins@viveka.lab",
+          "kind": "AdcsEscalation",
+          "detail": "ESC1"
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "nora@viveka.lab",
+      "target": "domain admins@viveka.lab",
+      "hops": 2,
+      "cost": 3,
+      "steps": [
+        {
+          "from": "nora@viveka.lab",
+          "to": "helpdesk-admins@viveka.lab",
+          "kind": "MemberOf",
+          "detail": ""
+        },
+        {
+          "from": "helpdesk-admins@viveka.lab",
+          "to": "domain admins@viveka.lab",
+          "kind": "GenericAll",
+          "detail": ""
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "owen@viveka.lab",
+      "target": "domain admins@viveka.lab",
+      "hops": 2,
+      "cost": 3,
+      "steps": [
+        {
+          "from": "owen@viveka.lab",
+          "to": "helpdesk-admins@viveka.lab",
+          "kind": "MemberOf",
+          "detail": ""
+        },
+        {
+          "from": "helpdesk-admins@viveka.lab",
+          "to": "domain admins@viveka.lab",
+          "kind": "GenericAll",
+          "detail": ""
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "paula@viveka.lab",
+      "target": "domain admins@viveka.lab",
+      "hops": 2,
+      "cost": 3,
+      "steps": [
+        {
+          "from": "paula@viveka.lab",
+          "to": "helpdesk-admins@viveka.lab",
+          "kind": "MemberOf",
+          "detail": ""
+        },
+        {
+          "from": "helpdesk-admins@viveka.lab",
+          "to": "domain admins@viveka.lab",
+          "kind": "GenericAll",
+          "detail": ""
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "legacy-enroll@viveka.lab",
+      "target": "domain admins@viveka.lab",
+      "hops": 1,
+      "cost": 4,
+      "steps": [
+        {
+          "from": "legacy-enroll@viveka.lab",
+          "to": "domain admins@viveka.lab",
+          "kind": "AdcsEscalation",
+          "detail": "ESC15"
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "legacy-deleg@viveka.lab",
+      "target": "viveka-dc.viveka.lab",
+      "hops": 1,
+      "cost": 5,
+      "steps": [
+        {
+          "from": "legacy-deleg@viveka.lab",
+          "to": "viveka-dc.viveka.lab",
+          "kind": "AllowedToDelegate",
+          "detail": "existing-authentication"
+        }
+      ],
+      "shortest": null
+    }
+  ]
+}

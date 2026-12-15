@@ -1,0 +1,3201 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "ad-attack-path-audit",
+          "version": "0.1.2",
+          "rules": [
+            {
+              "id": "KERBEROAST_PRIVILEGED",
+              "name": "Kerberoastable privileged account",
+              "shortDescription": {
+                "text": "Kerberoastable privileged account"
+              },
+              "fullDescription": {
+                "text": "An enabled user account has a service principal name and is Tier 0 or otherwise privileged."
+              },
+              "help": {
+                "text": "Remove the SPN if a computer account or group managed service account can host the service. If the SPN has to stay, remove the account from privileged groups and use a long random password held in a vault, or move the service to a group managed service account.",
+                "markdown": "Remove the SPN if a computer account or group managed service account can host the service. If the SPN has to stay, remove the account from privileged groups and use a long random password held in a vault, or move the service to a group managed service account."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1558.003"
+                ],
+                "attack-technique": "T1558.003",
+                "attack-tactic": "Credential Access",
+                "attack-url": "https://attack.mitre.org/techniques/T1558/003/"
+              }
+            },
+            {
+              "id": "KERBEROAST_SERVICE",
+              "name": "Kerberoastable service account",
+              "shortDescription": {
+                "text": "Kerberoastable service account"
+              },
+              "fullDescription": {
+                "text": "An enabled user account has a service principal name. Any domain user can obtain a service ticket for it."
+              },
+              "help": {
+                "text": "Prefer a group managed service account or a computer account. If a user account must keep the SPN, use a long random password and keep the account out of privileged groups.",
+                "markdown": "Prefer a group managed service account or a computer account. If a user account must keep the SPN, use a long random password and keep the account out of privileged groups."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1558.003"
+                ],
+                "attack-technique": "T1558.003",
+                "attack-tactic": "Credential Access",
+                "attack-url": "https://attack.mitre.org/techniques/T1558/003/"
+              }
+            },
+            {
+              "id": "ASREP_ROASTABLE",
+              "name": "AS-REP roastable account",
+              "shortDescription": {
+                "text": "AS-REP roastable account"
+              },
+              "fullDescription": {
+                "text": "An enabled user does not require Kerberos pre-authentication."
+              },
+              "help": {
+                "text": "Clear 'Do not require Kerberos preauthentication' on the account. Keep pre-authentication enabled unless a specific legacy client has been confirmed to require the exception.",
+                "markdown": "Clear 'Do not require Kerberos preauthentication' on the account. Keep pre-authentication enabled unless a specific legacy client has been confirmed to require the exception."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1558.004"
+                ],
+                "attack-technique": "T1558.004",
+                "attack-tactic": "Credential Access",
+                "attack-url": "https://attack.mitre.org/techniques/T1558/004/"
+              }
+            },
+            {
+              "id": "UNCONSTRAINED_DELEGATION",
+              "name": "Unconstrained delegation",
+              "shortDescription": {
+                "text": "Unconstrained delegation"
+              },
+              "fullDescription": {
+                "text": "A non-domain-controller account is trusted for delegation to any service."
+              },
+              "help": {
+                "text": "Disable unconstrained delegation. Use constrained delegation without protocol transition only where a named service must receive delegated credentials. Domain controllers are excluded because they require this flag.",
+                "markdown": "Disable unconstrained delegation. Use constrained delegation without protocol transition only where a named service must receive delegated credentials. Domain controllers are excluded because they require this flag."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1558"
+                ],
+                "attack-technique": "T1558",
+                "attack-tactic": "Credential Access",
+                "attack-url": "https://attack.mitre.org/techniques/T1558/"
+              }
+            },
+            {
+              "id": "CONSTRAINED_DELEGATION",
+              "name": "Constrained delegation",
+              "shortDescription": {
+                "text": "Constrained delegation"
+              },
+              "fullDescription": {
+                "text": "An account may delegate to a Tier 0 service, or may use protocol transition."
+              },
+              "help": {
+                "text": "Remove Tier 0 service names from msDS-AllowedToDelegateTo and clear 'Use any authentication protocol' (trustedToAuthForDelegation) unless a reviewed design requires it.",
+                "markdown": "Remove Tier 0 service names from msDS-AllowedToDelegateTo and clear 'Use any authentication protocol' (trustedToAuthForDelegation) unless a reviewed design requires it."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1558"
+                ],
+                "attack-technique": "T1558",
+                "attack-tactic": "Credential Access",
+                "attack-url": "https://attack.mitre.org/techniques/T1558/"
+              }
+            },
+            {
+              "id": "RBCD_DELEGATION",
+              "name": "Resource-based constrained delegation",
+              "shortDescription": {
+                "text": "Resource-based constrained delegation"
+              },
+              "fullDescription": {
+                "text": "msDS-AllowedToActOnBehalfOfOtherIdentity lists a principal that is not Tier 0."
+              },
+              "help": {
+                "text": "Clear that attribute on the target computer, or replace the entry with an approved principal. Treat an entry on a domain controller as a Tier 0 incident.",
+                "markdown": "Clear that attribute on the target computer, or replace the entry with an approved principal. Treat an entry on a domain controller as a Tier 0 incident."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1098"
+                ],
+                "attack-technique": "T1098",
+                "attack-tactic": "Persistence, Privilege Escalation",
+                "attack-url": "https://attack.mitre.org/techniques/T1098/"
+              }
+            },
+            {
+              "id": "DANGEROUS_ACE",
+              "name": "Dangerous object control",
+              "shortDescription": {
+                "text": "Dangerous object control"
+              },
+              "fullDescription": {
+                "text": "A non-Tier-0 principal holds a write-equivalent right on another directory object."
+              },
+              "help": {
+                "text": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+                "markdown": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1098"
+                ],
+                "attack-technique": "T1098",
+                "attack-tactic": "Persistence, Privilege Escalation",
+                "attack-url": "https://attack.mitre.org/techniques/T1098/"
+              }
+            },
+            {
+              "id": "DCSYNC",
+              "name": "Directory replication rights",
+              "shortDescription": {
+                "text": "Directory replication rights"
+              },
+              "fullDescription": {
+                "text": "A non-Tier-0 principal holds both replicating-directory-changes rights on the domain."
+              },
+              "help": {
+                "text": "Remove Replicating Directory Changes All from the principal. Leave replication rights with domain controller accounts and reviewed directory-synchronization identities only.",
+                "markdown": "Remove Replicating Directory Changes All from the principal. Leave replication rights with domain controller accounts and reviewed directory-synchronization identities only."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1003.006"
+                ],
+                "attack-technique": "T1003.006",
+                "attack-tactic": "Credential Access",
+                "attack-url": "https://attack.mitre.org/techniques/T1003/006/"
+              }
+            },
+            {
+              "id": "ADCS_ESC1",
+              "name": "ESC1 certificate template",
+              "shortDescription": {
+                "text": "ESC1 certificate template"
+              },
+              "fullDescription": {
+                "text": "A published template lets a non-Tier-0 principal enroll, supply the subject, and obtain a client-authentication certificate without approval."
+              },
+              "help": {
+                "text": "Stop building the subject from the request, or remove client-authentication EKUs, or turn on manager approval. Restrict Enroll to a small group.",
+                "markdown": "Stop building the subject from the request, or remove client-authentication EKUs, or turn on manager approval. Restrict Enroll to a small group."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1649"
+                ],
+                "attack-technique": "T1649",
+                "attack-tactic": "Credential Access",
+                "attack-url": "https://attack.mitre.org/techniques/T1649/"
+              }
+            },
+            {
+              "id": "ADCS_ESC2",
+              "name": "ESC2 certificate template",
+              "shortDescription": {
+                "text": "ESC2 certificate template"
+              },
+              "fullDescription": {
+                "text": "A published template has the Any Purpose EKU or no EKU restriction and is open to a non-Tier-0 principal."
+              },
+              "help": {
+                "text": "Set only the EKUs the service needs. Restrict Enroll or require manager approval.",
+                "markdown": "Set only the EKUs the service needs. Restrict Enroll or require manager approval."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1649"
+                ],
+                "attack-technique": "T1649",
+                "attack-tactic": "Credential Access",
+                "attack-url": "https://attack.mitre.org/techniques/T1649/"
+              }
+            },
+            {
+              "id": "ADCS_ESC3",
+              "name": "ESC3 enrollment agent template",
+              "shortDescription": {
+                "text": "ESC3 enrollment agent template"
+              },
+              "fullDescription": {
+                "text": "A non-Tier-0 principal can enroll a Certificate Request Agent certificate."
+              },
+              "help": {
+                "text": "Restrict enrollment of the agent template and require manager approval. On the CA, limit enrollment agents to named accounts and templates.",
+                "markdown": "Restrict enrollment of the agent template and require manager approval. On the CA, limit enrollment agents to named accounts and templates."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1649"
+                ],
+                "attack-technique": "T1649",
+                "attack-tactic": "Credential Access",
+                "attack-url": "https://attack.mitre.org/techniques/T1649/"
+              }
+            },
+            {
+              "id": "ADCS_ESC4",
+              "name": "ESC4 template control",
+              "shortDescription": {
+                "text": "ESC4 template control"
+              },
+              "fullDescription": {
+                "text": "A non-Tier-0 principal can modify a certificate template."
+              },
+              "help": {
+                "text": "Remove GenericAll, GenericWrite, WriteDacl, WriteOwner, and ownership from non-PKI administrators on the template.",
+                "markdown": "Remove GenericAll, GenericWrite, WriteDacl, WriteOwner, and ownership from non-PKI administrators on the template."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1649"
+                ],
+                "attack-technique": "T1649",
+                "attack-tactic": "Credential Access",
+                "attack-url": "https://attack.mitre.org/techniques/T1649/"
+              }
+            },
+            {
+              "id": "ADCS_ESC5",
+              "name": "ESC5 PKI object control",
+              "shortDescription": {
+                "text": "ESC5 PKI object control"
+              },
+              "fullDescription": {
+                "text": "A non-Tier-0 principal can modify a PKI container or CA object outside the CA manager roles."
+              },
+              "help": {
+                "text": "Restore ownership and write access on Public Key Services objects to Tier 0 PKI administrators.",
+                "markdown": "Restore ownership and write access on Public Key Services objects to Tier 0 PKI administrators."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1649"
+                ],
+                "attack-technique": "T1649",
+                "attack-tactic": "Credential Access",
+                "attack-url": "https://attack.mitre.org/techniques/T1649/"
+              }
+            },
+            {
+              "id": "ADCS_ESC6",
+              "name": "ESC6 CA subject-name flag",
+              "shortDescription": {
+                "text": "ESC6 CA subject-name flag"
+              },
+              "fullDescription": {
+                "text": "A CA has EDITF_ATTRIBUTESUBJECTALTNAME2, so requests can carry a subject alternative name the template did not intend."
+              },
+              "help": {
+                "text": "Clear EDITF_ATTRIBUTESUBJECTALTNAME2 in the CA policy EditFlags and restart the certificate service. Prefer subject information taken from the directory.",
+                "markdown": "Clear EDITF_ATTRIBUTESUBJECTALTNAME2 in the CA policy EditFlags and restart the certificate service. Prefer subject information taken from the directory."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1649"
+                ],
+                "attack-technique": "T1649",
+                "attack-tactic": "Credential Access",
+                "attack-url": "https://attack.mitre.org/techniques/T1649/"
+              }
+            },
+            {
+              "id": "ADCS_ESC7",
+              "name": "ESC7 CA control",
+              "shortDescription": {
+                "text": "ESC7 CA control"
+              },
+              "fullDescription": {
+                "text": "A non-Tier-0 principal has Manage CA or Manage certificates on an enterprise CA."
+              },
+              "help": {
+                "text": "Remove Manage CA and Manage certificates from everyone except a small Tier 0 PKI group.",
+                "markdown": "Remove Manage CA and Manage certificates from everyone except a small Tier 0 PKI group."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1649"
+                ],
+                "attack-technique": "T1649",
+                "attack-tactic": "Credential Access",
+                "attack-url": "https://attack.mitre.org/techniques/T1649/"
+              }
+            },
+            {
+              "id": "ADCS_ESC8",
+              "name": "ESC8 web enrollment endpoint",
+              "shortDescription": {
+                "text": "ESC8 web enrollment endpoint"
+              },
+              "fullDescription": {
+                "text": "The CA collection reports an HTTP enrollment endpoint, or HTTPS without extended protection."
+              },
+              "help": {
+                "text": "Disable HTTP enrollment. Where web enrollment stays, require HTTPS and extended protection for authentication.",
+                "markdown": "Disable HTTP enrollment. Where web enrollment stays, require HTTPS and extended protection for authentication."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1649"
+                ],
+                "attack-technique": "T1649",
+                "attack-tactic": "Credential Access",
+                "attack-url": "https://attack.mitre.org/techniques/T1649/"
+              }
+            },
+            {
+              "id": "ADCS_ESC9",
+              "name": "ESC9 security extension disabled",
+              "shortDescription": {
+                "text": "ESC9 security extension disabled"
+              },
+              "fullDescription": {
+                "text": "A published authentication template sets CT_FLAG_NO_SECURITY_EXTENSION, so issued certificates omit the SID security extension."
+              },
+              "help": {
+                "text": "Clear CT_FLAG_NO_SECURITY_EXTENSION. Keep strong certificate binding enforced on domain controllers.",
+                "markdown": "Clear CT_FLAG_NO_SECURITY_EXTENSION. Keep strong certificate binding enforced on domain controllers."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1649"
+                ],
+                "attack-technique": "T1649",
+                "attack-tactic": "Credential Access",
+                "attack-url": "https://attack.mitre.org/techniques/T1649/"
+              }
+            },
+            {
+              "id": "ADCS_ESC13",
+              "name": "ESC13 issuance-policy group link",
+              "shortDescription": {
+                "text": "ESC13 issuance-policy group link"
+              },
+              "fullDescription": {
+                "text": "A template includes an issuance policy that is linked to a directory group, and a non-Tier-0 principal can enroll."
+              },
+              "help": {
+                "text": "Remove the msDS-OIDToGroupLink from the issuance policy, or restrict enrollment and require approval on that template.",
+                "markdown": "Remove the msDS-OIDToGroupLink from the issuance policy, or restrict enrollment and require approval on that template."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1649"
+                ],
+                "attack-technique": "T1649",
+                "attack-tactic": "Credential Access",
+                "attack-url": "https://attack.mitre.org/techniques/T1649/"
+              }
+            },
+            {
+              "id": "ADCS_ESC14",
+              "name": "ESC14 weak explicit certificate mapping",
+              "shortDescription": {
+                "text": "ESC14 weak explicit certificate mapping"
+              },
+              "fullDescription": {
+                "text": "altSecurityIdentities contains a subject-only or RFC822 mapping."
+              },
+              "help": {
+                "text": "Replace weak explicit mappings with issuer-and-serial, SKI, or SHA1 public-key mappings. Remove mappings that are no longer required.",
+                "markdown": "Replace weak explicit mappings with issuer-and-serial, SKI, or SHA1 public-key mappings. Remove mappings that are no longer required."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1649"
+                ],
+                "attack-technique": "T1649",
+                "attack-tactic": "Credential Access",
+                "attack-url": "https://attack.mitre.org/techniques/T1649/"
+              }
+            },
+            {
+              "id": "ADCS_ESC15",
+              "name": "ESC15 schema-version-1 subject supply",
+              "shortDescription": {
+                "text": "ESC15 schema-version-1 subject supply"
+              },
+              "fullDescription": {
+                "text": "A schema version 1 template lets the enrollee supply the subject. On a CA without the November 2024 update this is CVE-2024-49019 (EKUwu)."
+              },
+              "help": {
+                "text": "Install the November 2024 CA update or later, clear 'Supply in the request', and restrict Enroll. This audit cannot see the CA patch level.",
+                "markdown": "Install the November 2024 CA update or later, clear 'Supply in the request', and restrict Enroll. This audit cannot see the CA patch level."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1649"
+                ],
+                "attack-technique": "T1649",
+                "attack-tactic": "Credential Access",
+                "attack-url": "https://attack.mitre.org/techniques/T1649/"
+              }
+            },
+            {
+              "id": "STALE_PRIVILEGED",
+              "name": "Stale privileged account",
+              "shortDescription": {
+                "text": "Stale privileged account"
+              },
+              "fullDescription": {
+                "text": "An enabled privileged account has not authenticated within the staleness window."
+              },
+              "help": {
+                "text": "Disable the account and remove it from privileged groups. Confirm with the owner before deleting it.",
+                "markdown": "Disable the account and remove it from privileged groups. Confirm with the owner before deleting it."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1078.002"
+                ],
+                "attack-technique": "T1078.002",
+                "attack-tactic": "Stealth, Persistence, Privilege Escalation, Initial Access",
+                "attack-url": "https://attack.mitre.org/techniques/T1078/002/"
+              }
+            },
+            {
+              "id": "CHOKEPOINT",
+              "name": "Path choke point",
+              "shortDescription": {
+                "text": "Path choke point"
+              },
+              "fullDescription": {
+                "text": "Removing this relationship disconnects more than one principal from Tier 0."
+              },
+              "help": {
+                "text": "Remove the relationship, then re-run the audit and confirm the disconnected principals no longer have a path.",
+                "markdown": "Remove the relationship, then re-run the audit and confirm the disconnected principals no longer have a path."
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "T1098"
+                ],
+                "attack-technique": "T1098",
+                "attack-tactic": "Persistence, Privilege Escalation",
+                "attack-url": "https://attack.mitre.org/techniques/T1098/"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "ADCS_ESC1",
+          "level": "error",
+          "message": {
+            "text": "carol@viveka.lab can enroll vivekauser@viveka.lab. A published template lets a non-Tier-0 principal enroll, supply the subject, and obtain a client-authentication certificate without approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "vivekauser@viveka.lab",
+                  "fullyQualifiedName": "vivekauser@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "70517817ef4c4cc480a4915365d2951b9dd58803fba2e6b20e80f3f70b014b42"
+          },
+          "properties": {
+            "security-severity": "9.0",
+            "attack-technique": "T1649",
+            "attack-tactic": "Credential Access",
+            "paths-cut": 1
+          }
+        },
+        {
+          "ruleId": "CONSTRAINED_DELEGATION",
+          "level": "error",
+          "message": {
+            "text": "ivan@viveka.lab may delegate to cifs/VIVEKA-DC.viveka.lab. An account may delegate to a Tier 0 service, or may use protocol transition."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ivan@viveka.lab",
+                  "fullyQualifiedName": "ivan@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "99225da327d66f83c1e37cb532e9db1b6b9a4c99547fd50a864e9277fecd36d0"
+          },
+          "properties": {
+            "security-severity": "9.0",
+            "attack-technique": "T1558",
+            "attack-tactic": "Credential Access",
+            "paths-cut": 1
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "error",
+          "message": {
+            "text": "fiona@viveka.lab holds GenericAll on administrator@viveka.lab. That right is enough to take control of the target or to rewrite its access."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "fiona@viveka.lab|genericall|administrator@viveka.lab",
+                  "fullyQualifiedName": "fiona@viveka.lab|genericall|administrator@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c55b9503ac473c6d7c1f2dc83a9c6e24b9d84094b07b40e9011c359e488c499c"
+          },
+          "properties": {
+            "security-severity": "9.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 1
+          }
+        },
+        {
+          "ruleId": "DCSYNC",
+          "level": "error",
+          "message": {
+            "text": "victor@viveka.lab holds Replicating Directory Changes and Replicating Directory Changes All on viveka.lab."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "victor@viveka.lab",
+                  "fullyQualifiedName": "victor@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1bcc12cc41e8865a9f5dc62b3e65b7bdf13443960defd1ffdbca2c81d67ea03d"
+          },
+          "properties": {
+            "security-severity": "9.0",
+            "attack-technique": "T1003.006",
+            "attack-tactic": "Credential Access",
+            "paths-cut": 1
+          }
+        },
+        {
+          "ruleId": "CONSTRAINED_DELEGATION",
+          "level": "error",
+          "message": {
+            "text": "legacy-deleg@viveka.lab may delegate to cifs/VIVEKA-DC.viveka.lab. An account may delegate to a Tier 0 service, or may use protocol transition."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "legacy-deleg@viveka.lab",
+                  "fullyQualifiedName": "legacy-deleg@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "afe252fda2974c61a6112f70003965720d1b68b4b164be2bc13ddcbdf3b2be59"
+          },
+          "properties": {
+            "security-severity": "7.5",
+            "attack-technique": "T1558",
+            "attack-tactic": "Credential Access",
+            "paths-cut": 1
+          }
+        },
+        {
+          "ruleId": "KERBEROAST_PRIVILEGED",
+          "level": "error",
+          "message": {
+            "text": "svc-sql@viveka.lab is enabled and has service principal names. An enabled user account has a service principal name and is Tier 0 or otherwise privileged."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "svc-sql@viveka.lab",
+                  "fullyQualifiedName": "svc-sql@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e2b97e3af1a536d9248effc74a6ec0c6fcfcc66fdd94ee5ef5afb955eec93323"
+          },
+          "properties": {
+            "security-severity": "9.0",
+            "attack-technique": "T1558.003",
+            "attack-tactic": "Credential Access",
+            "paths-cut": 0
+          }
+        },
+        {
+          "ruleId": "ASREP_ROASTABLE",
+          "level": "error",
+          "message": {
+            "text": "sam@viveka.lab does not require Kerberos pre-authentication. An enabled user does not require Kerberos pre-authentication."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "sam@viveka.lab",
+                  "fullyQualifiedName": "sam@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0904ce033a9e7778dac12904f6c6a37e938faaac34e0c058f63156540432a5ae"
+          },
+          "properties": {
+            "security-severity": "7.5",
+            "attack-technique": "T1558.004",
+            "attack-tactic": "Credential Access",
+            "paths-cut": 0
+          }
+        },
+        {
+          "ruleId": "STALE_PRIVILEGED",
+          "level": "error",
+          "message": {
+            "text": "viveka.admin@viveka.lab is enabled and privileged, with no authentication in 212 days."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "viveka.admin@viveka.lab",
+                  "fullyQualifiedName": "viveka.admin@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0ff4e565fc1933b38d63b1b7e56bad29f229fcdb38ffaaec6f5f7e7b91396698"
+          },
+          "properties": {
+            "security-severity": "7.5",
+            "attack-technique": "T1078.002",
+            "attack-tactic": "Stealth, Persistence, Privilege Escalation, Initial Access",
+            "paths-cut": 0
+          }
+        },
+        {
+          "ruleId": "UNCONSTRAINED_DELEGATION",
+          "level": "error",
+          "message": {
+            "text": "heidi@viveka.lab is trusted for unconstrained Kerberos delegation. A non-domain-controller account is trusted for delegation to any service."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "heidi@viveka.lab",
+                  "fullyQualifiedName": "heidi@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "70ec1c25a325add8395f6a2763430b26418a791777f7bdeef655c42eedd4372d"
+          },
+          "properties": {
+            "security-severity": "7.5",
+            "attack-technique": "T1558",
+            "attack-tactic": "Credential Access",
+            "paths-cut": 0
+          }
+        },
+        {
+          "ruleId": "ASREP_ROASTABLE",
+          "level": "warning",
+          "message": {
+            "text": "carol@viveka.lab does not require Kerberos pre-authentication. An enabled user does not require Kerberos pre-authentication."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "carol@viveka.lab",
+                  "fullyQualifiedName": "carol@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "24ee95ef0a9249dfd9f6e9d7a7142cf9a26c81d04a3d31a64ad0e5bb2044eb3f"
+          },
+          "properties": {
+            "security-severity": "5.0",
+            "attack-technique": "T1558.004",
+            "attack-tactic": "Credential Access",
+            "paths-cut": 0
+          }
+        },
+        {
+          "ruleId": "KERBEROAST_SERVICE",
+          "level": "warning",
+          "message": {
+            "text": "svc-web@viveka.lab is enabled and has service principal names. An enabled user account has a service principal name. Any domain user can obtain a service ticket for it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "svc-web@viveka.lab",
+                  "fullyQualifiedName": "svc-web@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c4be031ca1452f36c7f1e61386f483c5c168c05152b45fb6fa0bc181c9ff601d"
+          },
+          "properties": {
+            "security-severity": "5.0",
+            "attack-technique": "T1558.003",
+            "attack-tactic": "Credential Access",
+            "paths-cut": 0
+          }
+        },
+        {
+          "ruleId": "STALE_PRIVILEGED",
+          "level": "warning",
+          "message": {
+            "text": "svc-viveka-backup@viveka.lab is enabled and privileged, with no authentication in 212 days."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "svc-viveka-backup@viveka.lab",
+                  "fullyQualifiedName": "svc-viveka-backup@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c128e35ceaeee0eec4fad58d55ab442a4e0157475c3190853524020313040bde"
+          },
+          "properties": {
+            "security-severity": "5.0",
+            "attack-technique": "T1078.002",
+            "attack-tactic": "Stealth, Persistence, Privilege Escalation, Initial Access",
+            "paths-cut": 0
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on administrator@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|administrator@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|administrator@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "faab2d87ff990575808e91552da023610dbd4e69b56eee19066325712edab8af"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on administrators@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|administrators@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|administrators@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ce49ab78b6d79f3f68fa1a9504d8b773b2cc3cb1be8a70ffa6ed80c09db41661"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on allowed rodc password replication group@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|allowed rodc password replication group@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|allowed rodc password replication group@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b693c2aa37176efd4fd1acae8805d59b31e7a48136b77dfb75835f5fe7fc0973"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on asrep-disabled@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|asrep-disabled@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|asrep-disabled@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5f7da7ea85e0a1fef9fb2fb1148b1d0ba96a04cc0e70f0baac46547387b9cb57"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on backup operators@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|backup operators@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|backup operators@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "743372b0866cf13dec9f88c085bdc1bde23fa61abf65de2836d743c76ea0d076"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on bob@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|bob@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|bob@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "fcf997fcafe2908b29c9217da201c418cbf8e3c4f3bd0eefafc735cf216fc820"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on carol@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|carol@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|carol@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0b3278a4f2221f8597218056721ef0a9daf91634c08543376feff34b326364b9"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on cert publishers@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|cert publishers@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|cert publishers@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0cd4104377215e18bb5f5354e97ff4324352f960015387c563c53a6d6ead030a"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on certificate service dcom access@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|certificate service dcom access@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|certificate service dcom access@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d136988d850f52b20474372629c2f0fac4a58c0d84ccf452cc518fe401c1c42a"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on cryptographic operators@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|cryptographic operators@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|cryptographic operators@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0907c267e63da216a667f1544c52d1ee06fb15eff7c93955bebb943d45cd1da3"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on denied rodc password replication group@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|denied rodc password replication group@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|denied rodc password replication group@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e142b9f4a8a0a39accaf2c700c622abced0f509ecbad94bb920d4cbf59095a7f"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on distributed com users@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|distributed com users@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|distributed com users@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7a3e3171a231201c68748066f48fae58c5bb4baf99951ca32b38ceb1d394fadb"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on dnsadmins@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|dnsadmins@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|dnsadmins@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0347d2f1a50a76628b21d1a26ebed6c45400477675d9657323c3e9b69a6b9ca1"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on dnsupdateproxy@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|dnsupdateproxy@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|dnsupdateproxy@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c1bcffa303c2a3674019044a1dc251a7669ae77b00aa0599f4534465cb4ae005"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on domain admins@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|domain admins@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|domain admins@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f7d2ee84ba5f8584f24b932936a569ba48c861998db83481ac1597801dc6b9cb"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on domain computers@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|domain computers@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|domain computers@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0398eb657c7204e8bb38d9ee7c7a6ce276ee7be7bd2452474a5f326274cffbc4"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on domain controllers@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|domain controllers@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|domain controllers@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a8bde34449433c04f04d4d324fb688c2885d03e000d73d279c0ea6a1c1eab938"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on domain guests@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|domain guests@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|domain guests@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8b04a1d90b0c06a310a093b500cdc79b6e4eeb0349374daee92b9d918eb9004e"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on domain users@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|domain users@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|domain users@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "00f0108ec7661c30edfb60232e8d14cd327b217567b7d3215205da2bcbf3cb0c"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on enterprise admins@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|enterprise admins@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|enterprise admins@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "27793fce689922cc50085e670d3db6c9c0efae2fff86818ca277badde10fff57"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on enterprise read-only domain controllers@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|enterprise read-only domain controllers@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|enterprise read-only domain controllers@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "092a8fcf8bb1227a53d498caecfc975ad19a1a5323f1d9d4baaacd40485a7b5c"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on event log readers@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|event log readers@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|event log readers@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9e1317144f31a951ddc1b851ea68e7a54f768fb6bce5304216f4a78fa8f32c07"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on fiona@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|fiona@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|fiona@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7d23f7e0dbb275bcb4ca954aae291bcded083d258a1d22b82284aa539b27a65e"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on group policy creator owners@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|group policy creator owners@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|group policy creator owners@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "29aed3119b757bb73ad88f77a874fb3a9e714fc5ddceabb9ea67b0806ded7a29"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on guest@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|guest@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|guest@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "24a33789fbe7da4fe47870390d2370ffb8cda4dc50039082899ffb3bd37a5347"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on guests@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|guests@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|guests@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "245b362c566f43dbaf33b16af71eca7ea958b1a7e1089bc50e90b9746c360c3e"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on heidi@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|heidi@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|heidi@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7f173225da915cccb0a804a535ce8486c4248dcfa634d159a1dafd4b25aba764"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on iis_iusrs@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|iis_iusrs@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|iis_iusrs@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8e662bce3c50c6dec35431629b8a14676b66cdf53c1bad2be4e26764cb42ada5"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on incoming forest trust builders@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|incoming forest trust builders@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|incoming forest trust builders@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "757734eaae9bfa7726984929a8cfe5029015dd0610782021883cdba9f88f9ed5"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on ivan@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|ivan@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|ivan@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e2b06b1107485b3aa6adff10d4bc3345207cd0bcc31995c54f12a85c501171f1"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on krbtgt@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|krbtgt@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|krbtgt@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "58869549518d8f2f763d47a5c94fc11a29d4d383f020b9cf62459da73ea63ceb"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on legacy-deleg@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|legacy-deleg@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|legacy-deleg@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f3eabb1ba47daaea9700b4cf18f9fa0039cb0863a388e6016bcffe801e26cf4f"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on network configuration operators@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|network configuration operators@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|network configuration operators@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ab3baf2abfff92ffbc3e33781eb69d45c4033f76d7acd50c6398769163e9f85f"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on newadmin@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|newadmin@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|newadmin@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f9c8f69c21cc43d31d1e98c104ec2a8541b18b7c7c674b715af3467dedbc9735"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on performance log users@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|performance log users@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|performance log users@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "256cbebbd41177e088763a559a0cc27033543f1644da51fd5c0dad8a6959f806"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on performance monitor users@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|performance monitor users@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|performance monitor users@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "10e8057b5fbd36ee88e8871beaf754e08816c04dff831c5a64b21857dc0ae8e6"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on pre-windows 2000 compatible access@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|pre-windows 2000 compatible access@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|pre-windows 2000 compatible access@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bd6bcc107f0269a573e2dee0b9969a69e0d4e2c2d94ee2f8d99d3cb65719d679"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on print operators@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|print operators@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|print operators@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cb3a3a39abdda8d4b889e89daf627a1db2cf5ffd9f64840422f2fa74272c83ec"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on protected users@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|protected users@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|protected users@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b30dcfcdf2d91ae6e2567fa6bd3f701aa134b60c6cc02cf0be8ea6b6bc83cc0c"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on ras and ias servers@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|ras and ias servers@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|ras and ias servers@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d6ecad13bf1f3634ff030ac99dface1a4d99523af855ae138fd38a2899f57ac1"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on read-only domain controllers@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|read-only domain controllers@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|read-only domain controllers@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0f8ab9094f8bc352cede7e9b2619c4c7fadcf6d758bb46b6847eb06b27cb5205"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on remote desktop users@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|remote desktop users@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|remote desktop users@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "93d26b5ad84009cf33a650fa277b3f0401263473570779c870468e727f0e15cc"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on replicator@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|replicator@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|replicator@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1574da836614e06720ab6d1bd629285539dafbe10e0661288c56fb9a208765fd"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on sam@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|sam@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|sam@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "fba61011e3c28a00179a3d5d1b338a40f2c9946495b5502a1d8b1ef6683348d5"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on schema admins@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|schema admins@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|schema admins@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ae9108f843880fc63148ecd42bc857db530dee75ded57e3229c82794e7f91074"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on server operators@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|server operators@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|server operators@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d737e3044a6124b4ec9e04e0f189fdfbb8c7fa62ea73d2c60288fd0674f0595e"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on svc-sql@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|svc-sql@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|svc-sql@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0e2a5cd7765e39cf9bb96a1307caa1d7529e81d4c1a47dd06f7313ae9bc99d95"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on svc-viveka-backup@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|svc-viveka-backup@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|svc-viveka-backup@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d0ba1e1f152dc7066ffa3e2874dd5429274a1e5834261d13bfc3b5cda8a6a09e"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on svc-web@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|svc-web@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|svc-web@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4505f40a1b4520b3d8794a62cb0c77a5b38b73a257b2f4fc9b963b4654f46d2c"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on terminal server license servers@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|terminal server license servers@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|terminal server license servers@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c1fca0fef80d1258251825ab79c68eb46ef2e4ba289b8a39d9eb09ecfd746ef2"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on users@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|users@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|users@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a316eba9e61506593f470b3ca561c4c854a2003bb759b2149f5f0200bb9639ac"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on victor@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|victor@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|victor@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "079365f8ea8a017c7f570c28a8d57f1b4b351822ddea4bbeb9e8a41722a78fdd"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on viveka-dc.viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|viveka-dc.viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|viveka-dc.viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ef58d898f8a65aa670547ae600b2c60b59fbc182ce53c99db98365fbf1e361b7"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on viveka.admin@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|viveka.admin@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|viveka.admin@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c60950d5ff8920fe7635ece8d1b5fa62abd59779187e2f2095026e0ff09b524b"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on wendy@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|wendy@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|wendy@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6c263dedcb7053d9390c99d2b3e80781ff8bb68285b004d2cbc17933b07a7ed3"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "account operators@viveka.lab holds GenericAll on windows authorization access group@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account operators@viveka.lab|genericall|windows authorization access group@viveka.lab",
+                  "fullyQualifiedName": "account operators@viveka.lab|genericall|windows authorization access group@viveka.lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "90c01f4ece6fd6f2e7399a8ab77a37205a30a2442763c02f52f715433eaf184a"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "dnsadmins@viveka.lab holds WriteDacl on cn=microsoftdns,cn=system,dc=viveka,dc=lab. This matches stock baseline stock-ad-1 (dnsadmins-microsoftdns) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "dnsadmins@viveka.lab|writedacl|cn=microsoftdns,cn=system,dc=viveka,dc=lab",
+                  "fullyQualifiedName": "dnsadmins@viveka.lab|writedacl|cn=microsoftdns,cn=system,dc=viveka,dc=lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5c08dd85ebc1a2179e42bc55cb9884316edb3d2e39982d642f78e0b715c669f0"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "S-1-5-21-3521553651-1994502970-772877846-526 holds GenericAll on cn=keys,dc=viveka,dc=lab. This matches stock baseline stock-ad-1 (key-admins-keys) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "s-1-5-21-3521553651-1994502970-772877846-526|genericall|cn=keys,dc=viveka,dc=lab",
+                  "fullyQualifiedName": "s-1-5-21-3521553651-1994502970-772877846-526|genericall|cn=keys,dc=viveka,dc=lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a3c608c8f64fee896f2d146dce35323f66b068ab77b2f14bc9ac45b7459916e7"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "S-1-5-21-3521553651-1994502970-772877846-527 holds GenericAll on cn=keys,dc=viveka,dc=lab. This matches stock baseline stock-ad-1 (key-admins-keys) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "s-1-5-21-3521553651-1994502970-772877846-527|genericall|cn=keys,dc=viveka,dc=lab",
+                  "fullyQualifiedName": "s-1-5-21-3521553651-1994502970-772877846-527|genericall|cn=keys,dc=viveka,dc=lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bcb4408ae2b5fbd622e47fb798f7fea2452fa1c17cb3e75c8584b84b69acd36e"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "S-1-5-9 holds GenericAll on cn=keys,dc=viveka,dc=lab. This matches stock baseline stock-ad-1 (enterprise-dc-keys-or-dns) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "s-1-5-9|genericall|cn=keys,dc=viveka,dc=lab",
+                  "fullyQualifiedName": "s-1-5-9|genericall|cn=keys,dc=viveka,dc=lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bcb27ad70c698a8e5bd17fafe6c2be39dee382940eaf45e19cef2a109a79496b"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        },
+        {
+          "ruleId": "DANGEROUS_ACE",
+          "level": "note",
+          "message": {
+            "text": "S-1-5-9 holds WriteDacl on cn=microsoftdns,cn=system,dc=viveka,dc=lab. This matches stock baseline stock-ad-1 (enterprise-dc-keys-or-dns) and is reported for review. It is not counted as an attack finding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/live/directory.ldif"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "s-1-5-9|writedacl|cn=microsoftdns,cn=system,dc=viveka,dc=lab",
+                  "fullyQualifiedName": "s-1-5-9|writedacl|cn=microsoftdns,cn=system,dc=viveka,dc=lab",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a796535defd0ed1410b171402e86150b79af02542ac327d8f6596bcb1723bd11"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "attack-technique": "T1098",
+            "attack-tactic": "Persistence, Privilege Escalation",
+            "paths-cut": 0,
+            "review": "default-but-review",
+            "baseline": "stock-ad-1"
+          }
+        }
+      ]
+    }
+  ]
+}

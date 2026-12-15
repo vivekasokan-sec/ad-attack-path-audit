@@ -1,0 +1,38 @@
+{
+  "data": [
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003",
+      "Properties": {
+        "name": "viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512"
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1119",
+          "RightName": "GetChanges",
+          "IsInherited": false
+        },
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1119",
+          "RightName": "GetChangesAll",
+          "IsInherited": false
+        },
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1120",
+          "RightName": "GetChanges",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    }
+  ],
+  "meta": {
+    "count": 1,
+    "dataType": "domains",
+    "version": 6,
+    "collectorVersion": "synthetic"
+  }
+}

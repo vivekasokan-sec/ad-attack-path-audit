@@ -1,0 +1,66 @@
+{
+  "data": [
+    {
+      "ObjectIdentifier": "ca:main",
+      "Properties": {
+        "name": "viveka-ca@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=VIVEKA-CA,CN=Enrollment Services,CN=Public Key Services,CN=Services,CN=Configuration,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "enabled": true,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "certificatetemplates": [
+          "VulnUser",
+          "AnyPurpose",
+          "AgentTmpl",
+          "OnBehalf",
+          "WritableTmpl",
+          "NoSecExt",
+          "AMATemplate",
+          "Schema1",
+          "UserTemplate",
+          "SecureUser",
+          "CodeSign",
+          "WebServer",
+          "AnyPurposeApproved"
+        ]
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1133",
+          "RightName": "ManageCA",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    },
+    {
+      "ObjectIdentifier": "ca:disabled",
+      "Properties": {
+        "name": "viveka-cax@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=VIVEKA-CAX,CN=Enrollment Services,CN=Public Key Services,CN=Services,CN=Configuration,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "useraccountcontrol": 2,
+        "enabled": false,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "certificatetemplates": [
+          "DisabledOnly"
+        ]
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    }
+  ],
+  "meta": {
+    "count": 2,
+    "dataType": "enterprisecas",
+    "version": 6,
+    "collectorVersion": "synthetic"
+  }
+}

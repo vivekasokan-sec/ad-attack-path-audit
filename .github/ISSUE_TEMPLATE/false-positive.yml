@@ -1,0 +1,25 @@
+name: False positive
+description: A finding that fired on a synthetic or lab export and should not have.
+title: "false positive: "
+labels: ["false positive"]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id
+      placeholder: DANGEROUS_ACE
+    validations:
+      required: true
+  - type: textarea
+    id: object
+    attributes:
+      label: Object key and evidence
+      description: Paste the finding from a fictional export. Do not paste a production directory.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this should not fire
+    validations:
+      required: true

@@ -1,0 +1,16 @@
+flowchart LR
+  n1["carol@viveka.lab"]
+  n2["domain admins@viveka.lab"]
+  n1 -->|"AdcsEscalation (ESC1)"| n2
+  n3["fiona@viveka.lab"]
+  n4["administrator@viveka.lab"]
+  n3 -->|"GenericAll"| n4
+  n5["victor@viveka.lab"]
+  n6["viveka.lab"]
+  n5 -->|"DCSync"| n6
+  n7["ivan@viveka.lab"]
+  n8["viveka-dc.viveka.lab"]
+  n7 -->|"AllowedToDelegate (protocol-transition)"| n8
+  n9["legacy-deleg@viveka.lab"]
+  n8["viveka-dc.viveka.lab"]
+  n9 -->|"AllowedToDelegate (existing-authentication)"| n8

@@ -1,0 +1,94 @@
+flowchart LR
+  n1["ama-user@viveka.lab"]
+  n2["domain admins@viveka.lab"]
+  n1 -->|"AdcsEscalation (ESC13)"| n2
+  n3["ca-operator@viveka.lab"]
+  n4["viveka-ca@viveka.lab"]
+  n3 -->|"ManageCA"| n4
+  n5["fiona@viveka.lab"]
+  n6["administrator@viveka.lab"]
+  n5 -->|"ForceChangePassword"| n6
+  n7["frank@viveka.lab"]
+  n2["domain admins@viveka.lab"]
+  n7 -->|"GenericAll"| n2
+  n8["pete@viveka.lab"]
+  n2["domain admins@viveka.lab"]
+  n8 -->|"AdcsEscalation (ESC2)"| n2
+  n9["victor@viveka.lab"]
+  n10["viveka.lab"]
+  n9 -->|"DCSync"| n10
+  n11["agent-enroll@viveka.lab"]
+  n2["domain admins@viveka.lab"]
+  n11 -->|"AdcsEscalation (ESC3)"| n2
+  n12["grace@viveka.lab"]
+  n13["svc-sql@viveka.lab"]
+  n12 -->|"WriteDacl"| n13
+  n14["ivan@viveka.lab"]
+  n15["viveka-dc.viveka.lab"]
+  n14 -->|"AllowedToDelegate (protocol-transition)"| n15
+  n16["peggy@viveka.lab"]
+  n2["domain admins@viveka.lab"]
+  n16 -->|"AdcsEscalation (ESC4)"| n2
+  n17["pki-writer@viveka.lab"]
+  n2["domain admins@viveka.lab"]
+  n17 -->|"AdcsEscalation (ESC5)"| n2
+  n18["rbcd-writer@viveka.lab"]
+  n15["viveka-dc.viveka.lab"]
+  n18 -->|"AddAllowedToAct"| n15
+  n19["viveka-cl1.viveka.lab"]
+  n15["viveka-dc.viveka.lab"]
+  n19 -->|"AllowedToAct"| n15
+  n20["viveka-sql.viveka.lab"]
+  n15["viveka-dc.viveka.lab"]
+  n20 -->|"AllowedToDelegate (protocol-transition)"| n15
+  n21["yara@viveka.lab"]
+  n22["enterprise admins@viveka.lab"]
+  n21 -->|"WriteOwner"| n22
+  n23["c1@viveka.lab"]
+  n24["contractors@viveka.lab"]
+  n23 -->|"MemberOf"| n24
+  n24["contractors@viveka.lab"]
+  n2["domain admins@viveka.lab"]
+  n24 -->|"AdcsEscalation (ESC1)"| n2
+  n25["c2@viveka.lab"]
+  n24["contractors@viveka.lab"]
+  n25 -->|"MemberOf"| n24
+  n24["contractors@viveka.lab"]
+  n2["domain admins@viveka.lab"]
+  n24 -->|"AdcsEscalation (ESC1)"| n2
+  n26["c3@viveka.lab"]
+  n24["contractors@viveka.lab"]
+  n26 -->|"MemberOf"| n24
+  n24["contractors@viveka.lab"]
+  n2["domain admins@viveka.lab"]
+  n24 -->|"AdcsEscalation (ESC1)"| n2
+  n27["c4@viveka.lab"]
+  n24["contractors@viveka.lab"]
+  n27 -->|"MemberOf"| n24
+  n24["contractors@viveka.lab"]
+  n2["domain admins@viveka.lab"]
+  n24 -->|"AdcsEscalation (ESC1)"| n2
+  n28["nora@viveka.lab"]
+  n29["helpdesk-admins@viveka.lab"]
+  n28 -->|"MemberOf"| n29
+  n29["helpdesk-admins@viveka.lab"]
+  n2["domain admins@viveka.lab"]
+  n29 -->|"GenericAll"| n2
+  n30["owen@viveka.lab"]
+  n29["helpdesk-admins@viveka.lab"]
+  n30 -->|"MemberOf"| n29
+  n29["helpdesk-admins@viveka.lab"]
+  n2["domain admins@viveka.lab"]
+  n29 -->|"GenericAll"| n2
+  n31["paula@viveka.lab"]
+  n29["helpdesk-admins@viveka.lab"]
+  n31 -->|"MemberOf"| n29
+  n29["helpdesk-admins@viveka.lab"]
+  n2["domain admins@viveka.lab"]
+  n29 -->|"GenericAll"| n2
+  n32["legacy-enroll@viveka.lab"]
+  n2["domain admins@viveka.lab"]
+  n32 -->|"AdcsEscalation (ESC15)"| n2
+  n33["legacy-deleg@viveka.lab"]
+  n15["viveka-dc.viveka.lab"]
+  n33 -->|"AllowedToDelegate (existing-authentication)"| n15

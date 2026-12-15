@@ -1,0 +1,28 @@
+{
+  "data": [
+    {
+      "ObjectIdentifier": "container:certificate-templates",
+      "Properties": {
+        "name": "cn=certificate templates,cn=public key services,cn=services,cn=configuration,dc=viveka,dc=lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512"
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1132",
+          "RightName": "GenericAll",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    }
+  ],
+  "meta": {
+    "count": 1,
+    "dataType": "containers",
+    "version": 6,
+    "collectorVersion": "synthetic"
+  }
+}

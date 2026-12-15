@@ -1,0 +1,200 @@
+{
+  "data": [
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1000",
+      "Properties": {
+        "name": "viveka-dc.viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=VIVEKA-DC,CN=Computers,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "VIVEKA-DC$",
+        "useraccountcontrol": 532480,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": true,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "dnshostname": "viveka-dc.viveka.lab"
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1118",
+          "RightName": "AddAllowedToAct",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": true,
+      "UnconstrainedDelegation": true,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-516",
+      "AllowedToAct": [
+        "S-1-5-21-1000000001-1000000002-1000000003-1005"
+      ]
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1001",
+      "Properties": {
+        "name": "viveka-fts.viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=VIVEKA-FTS,CN=Computers,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "VIVEKA-FTS$",
+        "useraccountcontrol": 528384,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": true,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "dnshostname": "viveka-fts.viveka.lab"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": true,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-515"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1002",
+      "Properties": {
+        "name": "viveka-sql.viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=VIVEKA-SQL,CN=Computers,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "VIVEKA-SQL$",
+        "useraccountcontrol": 16781312,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": true,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "dnshostname": "viveka-sql.viveka.lab"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-515",
+      "AllowedToDelegate": [
+        "cifs/VIVEKA-DC.viveka.lab",
+        "ldap/VIVEKA-DC.viveka.lab"
+      ]
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1003",
+      "Properties": {
+        "name": "viveka-web.viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=VIVEKA-WEB,CN=Computers,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "VIVEKA-WEB$",
+        "useraccountcontrol": 4096,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "dnshostname": "viveka-web.viveka.lab"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-515",
+      "AllowedToDelegate": [
+        "http/viveka-web.viveka.lab"
+      ]
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1004",
+      "Properties": {
+        "name": "viveka-cl2.viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=VIVEKA-CL2,CN=Computers,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "VIVEKA-CL2$",
+        "useraccountcontrol": 4096,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "dnshostname": "viveka-cl2.viveka.lab"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-515",
+      "AllowedToAct": [
+        "S-1-5-21-1000000001-1000000002-1000000003-1005"
+      ]
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1005",
+      "Properties": {
+        "name": "viveka-cl1.viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=VIVEKA-CL1,CN=Computers,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "VIVEKA-CL1$",
+        "useraccountcontrol": 4096,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "dnshostname": "viveka-cl1.viveka.lab"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-515"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1006",
+      "Properties": {
+        "name": "viveka-old.viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=VIVEKA-OLD,CN=Computers,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "VIVEKA-OLD$",
+        "useraccountcontrol": 528386,
+        "enabled": false,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": true,
+        "trustedtoauth": false,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "dnshostname": "viveka-old.viveka.lab"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": true,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-515"
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1007",
+      "Properties": {
+        "name": "viveka-dlg.viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=VIVEKA-DLG,CN=Computers,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "VIVEKA-DLG$",
+        "useraccountcontrol": 16781312,
+        "enabled": true,
+        "dontreqpreauth": false,
+        "unconstraineddelegation": false,
+        "trustedtoauth": true,
+        "whencreated": "2020-01-01T00:00:00Z",
+        "dnshostname": "viveka-dlg.viveka.lab"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "PrimaryGroupSID": "S-1-5-21-1000000001-1000000002-1000000003-515",
+      "AllowedToDelegate": [
+        "http/viveka-web.viveka.lab"
+      ]
+    }
+  ],
+  "meta": {
+    "count": 8,
+    "dataType": "computers",
+    "version": 6,
+    "collectorVersion": "synthetic"
+  }
+}

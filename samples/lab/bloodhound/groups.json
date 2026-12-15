@@ -1,0 +1,259 @@
+{
+  "data": [
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-512",
+      "Properties": {
+        "name": "domain admins@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=Domain Admins,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "Domain Admins",
+        "whencreated": "2020-01-01T00:00:00Z"
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1113",
+          "RightName": "GenericAll",
+          "IsInherited": false
+        },
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-2000",
+          "RightName": "GenericAll",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "Members": [
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-500"
+        },
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1110"
+        },
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1102"
+        },
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1106"
+        },
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1137"
+        }
+      ]
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-519",
+      "Properties": {
+        "name": "enterprise admins@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=Enterprise Admins,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "Enterprise Admins",
+        "whencreated": "2020-01-01T00:00:00Z"
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1115",
+          "RightName": "WriteOwner",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "Members": [
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-500"
+        }
+      ]
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-518",
+      "Properties": {
+        "name": "schema admins@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=Schema Admins,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "Schema Admins",
+        "whencreated": "2020-01-01T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "Members": [
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-500"
+        },
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1108"
+        }
+      ]
+    },
+    {
+      "ObjectIdentifier": "S-1-5-32-544",
+      "Properties": {
+        "name": "administrators@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=Administrators,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "Administrators",
+        "whencreated": "2020-01-01T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "Members": [
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-500"
+        }
+      ]
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-516",
+      "Properties": {
+        "name": "domain controllers@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=Domain Controllers,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "Domain Controllers",
+        "whencreated": "2020-01-01T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "Members": [
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1000"
+        }
+      ]
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-513",
+      "Properties": {
+        "name": "domain users@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=Domain Users,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "Domain Users",
+        "whencreated": "2020-01-01T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-515",
+      "Properties": {
+        "name": "domain computers@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=Domain Computers,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "Domain Computers",
+        "whencreated": "2020-01-01T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    },
+    {
+      "ObjectIdentifier": "S-1-5-32-548",
+      "Properties": {
+        "name": "account operators@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=Account Operators,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "Account Operators",
+        "whencreated": "2020-01-01T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "Members": [
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1104"
+        }
+      ]
+    },
+    {
+      "ObjectIdentifier": "S-1-5-32-551",
+      "Properties": {
+        "name": "backup operators@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=Backup Operators,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "Backup Operators",
+        "whencreated": "2020-01-01T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "Members": [
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1107"
+        },
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1109"
+        }
+      ]
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-2001",
+      "Properties": {
+        "name": "contractors@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=contractors,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "contractors",
+        "whencreated": "2020-01-01T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "Members": [
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1125"
+        },
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1126"
+        },
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1127"
+        },
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1128"
+        }
+      ]
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-2000",
+      "Properties": {
+        "name": "helpdesk-admins@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=helpdesk-admins,CN=Users,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "samaccountname": "helpdesk-admins",
+        "whencreated": "2020-01-01T00:00:00Z"
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false,
+      "Members": [
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1122"
+        },
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1123"
+        },
+        {
+          "ObjectIdentifier": "S-1-5-21-1000000001-1000000002-1000000003-1124"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "count": 11,
+    "dataType": "groups",
+    "version": 6,
+    "collectorVersion": "synthetic"
+  }
+}

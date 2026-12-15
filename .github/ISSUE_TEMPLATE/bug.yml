@@ -1,0 +1,25 @@
+name: Bug
+description: A parser, scoring, or report defect. Do not attach a real directory export.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the command, the exit code, and a few lines of output. Use a synthetic name such as viveka.lab.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "0.1.1"
+    validations:
+      required: true

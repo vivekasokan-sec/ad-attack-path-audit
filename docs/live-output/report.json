@@ -1,0 +1,2034 @@
+{
+  "tool": "ad-attack-path-audit",
+  "version": "0.1.2",
+  "authorized_use": "Authorized use only. Analyze exports from Active Directory environments you own or are explicitly authorized to assess. This tool does not collect data, authenticate, or contact a domain.",
+  "as_of": "2026-12-15T00:00:00+00:00",
+  "stale_days": 90,
+  "fail_on": "high",
+  "inputs": [
+    "samples/live/directory.ldif"
+  ],
+  "warnings": [
+    "samples/live/directory.ldif: unresolved member CN=S-1-5-11,CN=ForeignSecurityPrincipals,DC=viveka,DC=lab",
+    "samples/live/directory.ldif: unresolved member CN=S-1-5-9,CN=ForeignSecurityPrincipals,DC=viveka,DC=lab",
+    "samples/live/directory.ldif: unresolved member CN=S-1-5-11,CN=ForeignSecurityPrincipals,DC=viveka,DC=lab",
+    "samples/live/directory.ldif: unresolved member CN=S-1-5-4,CN=ForeignSecurityPrincipals,DC=viveka,DC=lab",
+    "samples/live/directory.ldif: unresolved member CN=S-1-5-17,CN=ForeignSecurityPrincipals,DC=viveka,DC=lab"
+  ],
+  "summary": {
+    "objects": 65,
+    "tier0": 12,
+    "edges": 47,
+    "sources_with_paths": 5,
+    "findings": 12,
+    "default_review": 61,
+    "baseline": "stock-ad-1",
+    "baseline_version": "1",
+    "choke_approximated": false
+  },
+  "findings": [
+    {
+      "priority": 1,
+      "rule": "ADCS_ESC1",
+      "severity": "critical",
+      "object": "vivekauser@viveka.lab",
+      "title": "ESC1 certificate template: vivekauser@viveka.lab",
+      "summary": "carol@viveka.lab can enroll vivekauser@viveka.lab. A published template lets a non-Tier-0 principal enroll, supply the subject, and obtain a client-authentication certificate without approval.",
+      "remediation": "Stop building the subject from the request, or remove client-authentication EKUs, or turn on manager approval. Restrict Enroll to a small group.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1649",
+        "name": "Steal or Forge Authentication Certificates",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1649/"
+      },
+      "evidence": {
+        "object": "vivekauser@viveka.lab",
+        "principals": [
+          "carol@viveka.lab"
+        ],
+        "schema_version": 2,
+        "ekus": [
+          "1.3.6.1.5.5.7.3.2"
+        ]
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 2,
+      "rule": "CONSTRAINED_DELEGATION",
+      "severity": "critical",
+      "object": "ivan@viveka.lab",
+      "title": "Constrained delegation: ivan@viveka.lab",
+      "summary": "ivan@viveka.lab may delegate to cifs/VIVEKA-DC.viveka.lab. An account may delegate to a Tier 0 service, or may use protocol transition.",
+      "remediation": "Remove Tier 0 service names from msDS-AllowedToDelegateTo and clear 'Use any authentication protocol' (trustedToAuthForDelegation) unless a reviewed design requires it.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1558",
+        "name": "Steal or Forge Kerberos Tickets",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1558/"
+      },
+      "evidence": {
+        "account": "ivan@viveka.lab",
+        "protocol_transition": true,
+        "tier0_targets": [
+          "cifs/VIVEKA-DC.viveka.lab"
+        ],
+        "other_targets": [],
+        "unresolved": []
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 3,
+      "rule": "DANGEROUS_ACE",
+      "severity": "critical",
+      "object": "fiona@viveka.lab|genericall|administrator@viveka.lab",
+      "title": "GenericAll on administrator@viveka.lab",
+      "summary": "fiona@viveka.lab holds GenericAll on administrator@viveka.lab. That right is enough to take control of the target or to rewrite its access.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "fiona@viveka.lab",
+        "right": "GenericAll",
+        "target": "administrator@viveka.lab",
+        "inherited": false
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 4,
+      "rule": "DCSYNC",
+      "severity": "critical",
+      "object": "victor@viveka.lab",
+      "title": "Directory replication rights: victor@viveka.lab",
+      "summary": "victor@viveka.lab holds Replicating Directory Changes and Replicating Directory Changes All on viveka.lab.",
+      "remediation": "Remove Replicating Directory Changes All from the principal. Leave replication rights with domain controller accounts and reviewed directory-synchronization identities only.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1003.006",
+        "name": "OS Credential Dumping: DCSync",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1003/006/"
+      },
+      "evidence": {
+        "principal": "victor@viveka.lab",
+        "domain": "viveka.lab"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 5,
+      "rule": "CONSTRAINED_DELEGATION",
+      "severity": "high",
+      "object": "legacy-deleg@viveka.lab",
+      "title": "Constrained delegation: legacy-deleg@viveka.lab",
+      "summary": "legacy-deleg@viveka.lab may delegate to cifs/VIVEKA-DC.viveka.lab. An account may delegate to a Tier 0 service, or may use protocol transition.",
+      "remediation": "Remove Tier 0 service names from msDS-AllowedToDelegateTo and clear 'Use any authentication protocol' (trustedToAuthForDelegation) unless a reviewed design requires it.",
+      "paths_cut": 1,
+      "attack": {
+        "technique": "T1558",
+        "name": "Steal or Forge Kerberos Tickets",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1558/"
+      },
+      "evidence": {
+        "account": "legacy-deleg@viveka.lab",
+        "protocol_transition": false,
+        "tier0_targets": [
+          "cifs/VIVEKA-DC.viveka.lab"
+        ],
+        "other_targets": [],
+        "unresolved": []
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 6,
+      "rule": "KERBEROAST_PRIVILEGED",
+      "severity": "critical",
+      "object": "svc-sql@viveka.lab",
+      "title": "Kerberoastable privileged account: svc-sql@viveka.lab",
+      "summary": "svc-sql@viveka.lab is enabled and has service principal names. An enabled user account has a service principal name and is Tier 0 or otherwise privileged.",
+      "remediation": "Remove the SPN if a computer account or group managed service account can host the service. If the SPN has to stay, remove the account from privileged groups and use a long random password held in a vault, or move the service to a group managed service account.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1558.003",
+        "name": "Steal or Forge Kerberos Tickets: Kerberoasting",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1558/003/"
+      },
+      "evidence": {
+        "account": "svc-sql@viveka.lab",
+        "spns": [
+          "MSSQLSvc/db.viveka.lab"
+        ],
+        "privileged": true
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 7,
+      "rule": "ASREP_ROASTABLE",
+      "severity": "high",
+      "object": "sam@viveka.lab",
+      "title": "AS-REP roastable account: sam@viveka.lab",
+      "summary": "sam@viveka.lab does not require Kerberos pre-authentication. An enabled user does not require Kerberos pre-authentication.",
+      "remediation": "Clear 'Do not require Kerberos preauthentication' on the account. Keep pre-authentication enabled unless a specific legacy client has been confirmed to require the exception.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1558.004",
+        "name": "Steal or Forge Kerberos Tickets: AS-REP Roasting",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1558/004/"
+      },
+      "evidence": {
+        "account": "sam@viveka.lab",
+        "privileged": true
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 8,
+      "rule": "STALE_PRIVILEGED",
+      "severity": "high",
+      "object": "viveka.admin@viveka.lab",
+      "title": "Stale privileged account: viveka.admin@viveka.lab",
+      "summary": "viveka.admin@viveka.lab is enabled and privileged, with no authentication in 212 days.",
+      "remediation": "Disable the account and remove it from privileged groups. Confirm with the owner before deleting it.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1078.002",
+        "name": "Valid Accounts: Domain Accounts",
+        "tactic": "Stealth, Persistence, Privilege Escalation, Initial Access",
+        "url": "https://attack.mitre.org/techniques/T1078/002/"
+      },
+      "evidence": {
+        "account": "viveka.admin@viveka.lab",
+        "age_days": 212,
+        "threshold_days": 90
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 9,
+      "rule": "UNCONSTRAINED_DELEGATION",
+      "severity": "high",
+      "object": "heidi@viveka.lab",
+      "title": "Unconstrained delegation: heidi@viveka.lab",
+      "summary": "heidi@viveka.lab is trusted for unconstrained Kerberos delegation. A non-domain-controller account is trusted for delegation to any service.",
+      "remediation": "Disable unconstrained delegation. Use constrained delegation without protocol transition only where a named service must receive delegated credentials. Domain controllers are excluded because they require this flag.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1558",
+        "name": "Steal or Forge Kerberos Tickets",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1558/"
+      },
+      "evidence": {
+        "account": "heidi@viveka.lab",
+        "kind": "user"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 10,
+      "rule": "ASREP_ROASTABLE",
+      "severity": "medium",
+      "object": "carol@viveka.lab",
+      "title": "AS-REP roastable account: carol@viveka.lab",
+      "summary": "carol@viveka.lab does not require Kerberos pre-authentication. An enabled user does not require Kerberos pre-authentication.",
+      "remediation": "Clear 'Do not require Kerberos preauthentication' on the account. Keep pre-authentication enabled unless a specific legacy client has been confirmed to require the exception.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1558.004",
+        "name": "Steal or Forge Kerberos Tickets: AS-REP Roasting",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1558/004/"
+      },
+      "evidence": {
+        "account": "carol@viveka.lab",
+        "privileged": false
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 11,
+      "rule": "KERBEROAST_SERVICE",
+      "severity": "medium",
+      "object": "svc-web@viveka.lab",
+      "title": "Kerberoastable service account: svc-web@viveka.lab",
+      "summary": "svc-web@viveka.lab is enabled and has service principal names. An enabled user account has a service principal name. Any domain user can obtain a service ticket for it.",
+      "remediation": "Prefer a group managed service account or a computer account. If a user account must keep the SPN, use a long random password and keep the account out of privileged groups.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1558.003",
+        "name": "Steal or Forge Kerberos Tickets: Kerberoasting",
+        "tactic": "Credential Access",
+        "url": "https://attack.mitre.org/techniques/T1558/003/"
+      },
+      "evidence": {
+        "account": "svc-web@viveka.lab",
+        "spns": [
+          "HTTP/app.viveka.lab"
+        ],
+        "privileged": false
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 12,
+      "rule": "STALE_PRIVILEGED",
+      "severity": "medium",
+      "object": "svc-viveka-backup@viveka.lab",
+      "title": "Stale privileged account: svc-viveka-backup@viveka.lab",
+      "summary": "svc-viveka-backup@viveka.lab is enabled and privileged, with no authentication in 212 days.",
+      "remediation": "Disable the account and remove it from privileged groups. Confirm with the owner before deleting it.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1078.002",
+        "name": "Valid Accounts: Domain Accounts",
+        "tactic": "Stealth, Persistence, Privilege Escalation, Initial Access",
+        "url": "https://attack.mitre.org/techniques/T1078/002/"
+      },
+      "evidence": {
+        "account": "svc-viveka-backup@viveka.lab",
+        "age_days": 212,
+        "threshold_days": 90
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 13,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|administrator@viveka.lab",
+      "title": "GenericAll on administrator@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on administrator@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "administrator@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 14,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|administrators@viveka.lab",
+      "title": "GenericAll on administrators@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on administrators@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "administrators@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 15,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|allowed rodc password replication group@viveka.lab",
+      "title": "GenericAll on allowed rodc password replication group@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on allowed rodc password replication group@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "allowed rodc password replication group@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 16,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|asrep-disabled@viveka.lab",
+      "title": "GenericAll on asrep-disabled@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on asrep-disabled@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "asrep-disabled@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 17,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|backup operators@viveka.lab",
+      "title": "GenericAll on backup operators@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on backup operators@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "backup operators@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 18,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|bob@viveka.lab",
+      "title": "GenericAll on bob@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on bob@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "bob@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 19,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|carol@viveka.lab",
+      "title": "GenericAll on carol@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on carol@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "carol@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 20,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|cert publishers@viveka.lab",
+      "title": "GenericAll on cert publishers@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on cert publishers@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "cert publishers@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 21,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|certificate service dcom access@viveka.lab",
+      "title": "GenericAll on certificate service dcom access@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on certificate service dcom access@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "certificate service dcom access@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 22,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|cryptographic operators@viveka.lab",
+      "title": "GenericAll on cryptographic operators@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on cryptographic operators@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "cryptographic operators@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 23,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|denied rodc password replication group@viveka.lab",
+      "title": "GenericAll on denied rodc password replication group@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on denied rodc password replication group@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "denied rodc password replication group@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 24,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|distributed com users@viveka.lab",
+      "title": "GenericAll on distributed com users@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on distributed com users@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "distributed com users@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 25,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|dnsadmins@viveka.lab",
+      "title": "GenericAll on dnsadmins@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on dnsadmins@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "dnsadmins@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 26,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|dnsupdateproxy@viveka.lab",
+      "title": "GenericAll on dnsupdateproxy@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on dnsupdateproxy@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "dnsupdateproxy@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 27,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|domain admins@viveka.lab",
+      "title": "GenericAll on domain admins@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on domain admins@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "domain admins@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 28,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|domain computers@viveka.lab",
+      "title": "GenericAll on domain computers@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on domain computers@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "domain computers@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 29,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|domain controllers@viveka.lab",
+      "title": "GenericAll on domain controllers@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on domain controllers@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "domain controllers@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 30,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|domain guests@viveka.lab",
+      "title": "GenericAll on domain guests@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on domain guests@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "domain guests@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 31,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|domain users@viveka.lab",
+      "title": "GenericAll on domain users@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on domain users@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "domain users@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 32,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|enterprise admins@viveka.lab",
+      "title": "GenericAll on enterprise admins@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on enterprise admins@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "enterprise admins@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 33,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|enterprise read-only domain controllers@viveka.lab",
+      "title": "GenericAll on enterprise read-only domain controllers@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on enterprise read-only domain controllers@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "enterprise read-only domain controllers@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 34,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|event log readers@viveka.lab",
+      "title": "GenericAll on event log readers@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on event log readers@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "event log readers@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 35,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|fiona@viveka.lab",
+      "title": "GenericAll on fiona@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on fiona@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "fiona@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 36,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|group policy creator owners@viveka.lab",
+      "title": "GenericAll on group policy creator owners@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on group policy creator owners@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "group policy creator owners@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 37,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|guest@viveka.lab",
+      "title": "GenericAll on guest@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on guest@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "guest@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 38,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|guests@viveka.lab",
+      "title": "GenericAll on guests@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on guests@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "guests@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 39,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|heidi@viveka.lab",
+      "title": "GenericAll on heidi@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on heidi@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "heidi@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 40,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|iis_iusrs@viveka.lab",
+      "title": "GenericAll on iis_iusrs@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on iis_iusrs@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "iis_iusrs@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 41,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|incoming forest trust builders@viveka.lab",
+      "title": "GenericAll on incoming forest trust builders@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on incoming forest trust builders@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "incoming forest trust builders@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 42,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|ivan@viveka.lab",
+      "title": "GenericAll on ivan@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on ivan@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "ivan@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 43,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|krbtgt@viveka.lab",
+      "title": "GenericAll on krbtgt@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on krbtgt@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "krbtgt@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 44,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|legacy-deleg@viveka.lab",
+      "title": "GenericAll on legacy-deleg@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on legacy-deleg@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "legacy-deleg@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 45,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|network configuration operators@viveka.lab",
+      "title": "GenericAll on network configuration operators@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on network configuration operators@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "network configuration operators@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 46,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|newadmin@viveka.lab",
+      "title": "GenericAll on newadmin@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on newadmin@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "newadmin@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 47,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|performance log users@viveka.lab",
+      "title": "GenericAll on performance log users@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on performance log users@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "performance log users@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 48,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|performance monitor users@viveka.lab",
+      "title": "GenericAll on performance monitor users@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on performance monitor users@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "performance monitor users@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 49,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|pre-windows 2000 compatible access@viveka.lab",
+      "title": "GenericAll on pre-windows 2000 compatible access@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on pre-windows 2000 compatible access@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "pre-windows 2000 compatible access@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 50,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|print operators@viveka.lab",
+      "title": "GenericAll on print operators@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on print operators@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "print operators@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 51,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|protected users@viveka.lab",
+      "title": "GenericAll on protected users@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on protected users@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "protected users@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 52,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|ras and ias servers@viveka.lab",
+      "title": "GenericAll on ras and ias servers@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on ras and ias servers@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "ras and ias servers@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 53,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|read-only domain controllers@viveka.lab",
+      "title": "GenericAll on read-only domain controllers@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on read-only domain controllers@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "read-only domain controllers@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 54,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|remote desktop users@viveka.lab",
+      "title": "GenericAll on remote desktop users@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on remote desktop users@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "remote desktop users@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 55,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|replicator@viveka.lab",
+      "title": "GenericAll on replicator@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on replicator@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "replicator@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 56,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|sam@viveka.lab",
+      "title": "GenericAll on sam@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on sam@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "sam@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 57,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|schema admins@viveka.lab",
+      "title": "GenericAll on schema admins@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on schema admins@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "schema admins@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 58,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|server operators@viveka.lab",
+      "title": "GenericAll on server operators@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on server operators@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "server operators@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 59,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|svc-sql@viveka.lab",
+      "title": "GenericAll on svc-sql@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on svc-sql@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "svc-sql@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 60,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|svc-viveka-backup@viveka.lab",
+      "title": "GenericAll on svc-viveka-backup@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on svc-viveka-backup@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "svc-viveka-backup@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 61,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|svc-web@viveka.lab",
+      "title": "GenericAll on svc-web@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on svc-web@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "svc-web@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 62,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|terminal server license servers@viveka.lab",
+      "title": "GenericAll on terminal server license servers@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on terminal server license servers@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "terminal server license servers@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 63,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|users@viveka.lab",
+      "title": "GenericAll on users@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on users@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "users@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 64,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|victor@viveka.lab",
+      "title": "GenericAll on victor@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on victor@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "victor@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 65,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|viveka-dc.viveka.lab",
+      "title": "GenericAll on viveka-dc.viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on viveka-dc.viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "viveka-dc.viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 66,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|viveka.admin@viveka.lab",
+      "title": "GenericAll on viveka.admin@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on viveka.admin@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "viveka.admin@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 67,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|wendy@viveka.lab",
+      "title": "GenericAll on wendy@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on wendy@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "wendy@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 68,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "account operators@viveka.lab|genericall|windows authorization access group@viveka.lab",
+      "title": "GenericAll on windows authorization access group@viveka.lab",
+      "summary": "account operators@viveka.lab holds GenericAll on windows authorization access group@viveka.lab. This matches stock baseline stock-ad-1 (ao-genericall-default) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "account operators@viveka.lab",
+        "right": "GenericAll",
+        "target": "windows authorization access group@viveka.lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "ao-genericall-default"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 69,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "dnsadmins@viveka.lab|writedacl|cn=microsoftdns,cn=system,dc=viveka,dc=lab",
+      "title": "WriteDacl on cn=microsoftdns,cn=system,dc=viveka,dc=lab",
+      "summary": "dnsadmins@viveka.lab holds WriteDacl on cn=microsoftdns,cn=system,dc=viveka,dc=lab. This matches stock baseline stock-ad-1 (dnsadmins-microsoftdns) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "dnsadmins@viveka.lab",
+        "right": "WriteDacl",
+        "target": "cn=microsoftdns,cn=system,dc=viveka,dc=lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "dnsadmins-microsoftdns"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 70,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "s-1-5-21-3521553651-1994502970-772877846-526|genericall|cn=keys,dc=viveka,dc=lab",
+      "title": "GenericAll on cn=keys,dc=viveka,dc=lab",
+      "summary": "S-1-5-21-3521553651-1994502970-772877846-526 holds GenericAll on cn=keys,dc=viveka,dc=lab. This matches stock baseline stock-ad-1 (key-admins-keys) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "S-1-5-21-3521553651-1994502970-772877846-526",
+        "right": "GenericAll",
+        "target": "cn=keys,dc=viveka,dc=lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "key-admins-keys"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 71,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "s-1-5-21-3521553651-1994502970-772877846-527|genericall|cn=keys,dc=viveka,dc=lab",
+      "title": "GenericAll on cn=keys,dc=viveka,dc=lab",
+      "summary": "S-1-5-21-3521553651-1994502970-772877846-527 holds GenericAll on cn=keys,dc=viveka,dc=lab. This matches stock baseline stock-ad-1 (key-admins-keys) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "S-1-5-21-3521553651-1994502970-772877846-527",
+        "right": "GenericAll",
+        "target": "cn=keys,dc=viveka,dc=lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "key-admins-keys"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 72,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "s-1-5-9|genericall|cn=keys,dc=viveka,dc=lab",
+      "title": "GenericAll on cn=keys,dc=viveka,dc=lab",
+      "summary": "S-1-5-9 holds GenericAll on cn=keys,dc=viveka,dc=lab. This matches stock baseline stock-ad-1 (enterprise-dc-keys-or-dns) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "S-1-5-9",
+        "right": "GenericAll",
+        "target": "cn=keys,dc=viveka,dc=lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "enterprise-dc-keys-or-dns"
+      },
+      "source": "samples/live/directory.ldif"
+    },
+    {
+      "priority": 73,
+      "rule": "DANGEROUS_ACE",
+      "severity": "info",
+      "object": "s-1-5-9|writedacl|cn=microsoftdns,cn=system,dc=viveka,dc=lab",
+      "title": "WriteDacl on cn=microsoftdns,cn=system,dc=viveka,dc=lab",
+      "summary": "S-1-5-9 holds WriteDacl on cn=microsoftdns,cn=system,dc=viveka,dc=lab. This matches stock baseline stock-ad-1 (enterprise-dc-keys-or-dns) and is reported for review. It is not counted as an attack finding.",
+      "remediation": "Remove the access control entry. If an operational task needs access, grant a narrower right to a role group that is not broadly held.",
+      "paths_cut": 0,
+      "attack": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence, Privilege Escalation",
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "evidence": {
+        "principal": "S-1-5-9",
+        "right": "WriteDacl",
+        "target": "cn=microsoftdns,cn=system,dc=viveka,dc=lab",
+        "inherited": false,
+        "review": "default-but-review",
+        "baseline": "stock-ad-1",
+        "baseline_version": "1",
+        "baseline_entry": "enterprise-dc-keys-or-dns"
+      },
+      "source": "samples/live/directory.ldif"
+    }
+  ],
+  "choke_points": [],
+  "paths": [
+    {
+      "source": "carol@viveka.lab",
+      "target": "domain admins@viveka.lab",
+      "hops": 1,
+      "cost": 2,
+      "steps": [
+        {
+          "from": "carol@viveka.lab",
+          "to": "domain admins@viveka.lab",
+          "kind": "AdcsEscalation",
+          "detail": "ESC1"
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "fiona@viveka.lab",
+      "target": "administrator@viveka.lab",
+      "hops": 1,
+      "cost": 2,
+      "steps": [
+        {
+          "from": "fiona@viveka.lab",
+          "to": "administrator@viveka.lab",
+          "kind": "GenericAll",
+          "detail": ""
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "victor@viveka.lab",
+      "target": "viveka.lab",
+      "hops": 1,
+      "cost": 2,
+      "steps": [
+        {
+          "from": "victor@viveka.lab",
+          "to": "viveka.lab",
+          "kind": "DCSync",
+          "detail": ""
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "ivan@viveka.lab",
+      "target": "viveka-dc.viveka.lab",
+      "hops": 1,
+      "cost": 3,
+      "steps": [
+        {
+          "from": "ivan@viveka.lab",
+          "to": "viveka-dc.viveka.lab",
+          "kind": "AllowedToDelegate",
+          "detail": "protocol-transition"
+        }
+      ],
+      "shortest": null
+    },
+    {
+      "source": "legacy-deleg@viveka.lab",
+      "target": "viveka-dc.viveka.lab",
+      "hops": 1,
+      "cost": 5,
+      "steps": [
+        {
+          "from": "legacy-deleg@viveka.lab",
+          "to": "viveka-dc.viveka.lab",
+          "kind": "AllowedToDelegate",
+          "detail": "existing-authentication"
+        }
+      ],
+      "shortest": null
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: ad-attack-path-audit
+message: If you use this software, please cite it.
+type: software
+authors:
+  - family-names: Asokan
+    given-names: Vivek
+version: 0.1.2
+date-released: 2026-12-15
+license: MIT
+url: https://github.com/vivekasokan-sec/ad-attack-path-audit
+repository-code: https://github.com/vivekasokan-sec/ad-attack-path-audit

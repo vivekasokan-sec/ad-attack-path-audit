@@ -1,0 +1,449 @@
+{
+  "data": [
+    {
+      "ObjectIdentifier": "template:vulnuser",
+      "Properties": {
+        "name": "vulnuser@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=VulnUser,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "certificatenameflag": 1,
+        "enrollmentflag": 0,
+        "authorizedsignatures": 0,
+        "schemaversion": 2,
+        "ekus": [
+          "1.3.6.1.5.5.7.3.2"
+        ],
+        "enrolleesuppliessubject": true,
+        "requiresmanagerapproval": false,
+        "nosecurityextension": false,
+        "templatename": "VulnUser",
+        "certificateapplicationpolicy": [
+          "1.3.6.1.5.5.7.3.2"
+        ]
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-2001",
+          "RightName": "Enroll",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    },
+    {
+      "ObjectIdentifier": "template:anypurpose",
+      "Properties": {
+        "name": "anypurpose@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=AnyPurpose,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "certificatenameflag": 0,
+        "enrollmentflag": 0,
+        "authorizedsignatures": 0,
+        "schemaversion": 2,
+        "ekus": [
+          "2.5.29.37.0"
+        ],
+        "enrolleesuppliessubject": false,
+        "requiresmanagerapproval": false,
+        "nosecurityextension": false,
+        "templatename": "AnyPurpose",
+        "certificateapplicationpolicy": [
+          "2.5.29.37.0"
+        ]
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1129",
+          "RightName": "Enroll",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    },
+    {
+      "ObjectIdentifier": "template:agent",
+      "Properties": {
+        "name": "agenttmpl@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=AgentTmpl,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "certificatenameflag": 0,
+        "enrollmentflag": 0,
+        "authorizedsignatures": 0,
+        "schemaversion": 2,
+        "ekus": [
+          "1.3.6.1.4.1.311.20.2.1"
+        ],
+        "enrolleesuppliessubject": false,
+        "requiresmanagerapproval": false,
+        "nosecurityextension": false,
+        "templatename": "AgentTmpl",
+        "certificateapplicationpolicy": [
+          "1.3.6.1.4.1.311.20.2.1"
+        ]
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1130",
+          "RightName": "Enroll",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    },
+    {
+      "ObjectIdentifier": "template:onbehalf",
+      "Properties": {
+        "name": "onbehalf@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=OnBehalf,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "certificatenameflag": 0,
+        "enrollmentflag": 0,
+        "authorizedsignatures": 1,
+        "schemaversion": 2,
+        "ekus": [
+          "1.3.6.1.5.5.7.3.2"
+        ],
+        "enrolleesuppliessubject": false,
+        "requiresmanagerapproval": false,
+        "nosecurityextension": false,
+        "templatename": "OnBehalf",
+        "certificateapplicationpolicy": [
+          "1.3.6.1.5.5.7.3.2"
+        ],
+        "applicationpolicies": [
+          "1.3.6.1.4.1.311.20.2.1"
+        ]
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    },
+    {
+      "ObjectIdentifier": "template:writable",
+      "Properties": {
+        "name": "writabletmpl@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=WritableTmpl,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "certificatenameflag": 0,
+        "enrollmentflag": 0,
+        "authorizedsignatures": 0,
+        "schemaversion": 2,
+        "ekus": [
+          "1.3.6.1.5.5.7.3.1"
+        ],
+        "enrolleesuppliessubject": false,
+        "requiresmanagerapproval": false,
+        "nosecurityextension": false,
+        "templatename": "WritableTmpl",
+        "certificateapplicationpolicy": [
+          "1.3.6.1.5.5.7.3.1"
+        ]
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1131",
+          "RightName": "GenericAll",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    },
+    {
+      "ObjectIdentifier": "template:nosec",
+      "Properties": {
+        "name": "nosecext@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=NoSecExt,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "certificatenameflag": 0,
+        "enrollmentflag": 524288,
+        "authorizedsignatures": 0,
+        "schemaversion": 2,
+        "ekus": [
+          "1.3.6.1.5.5.7.3.2"
+        ],
+        "enrolleesuppliessubject": false,
+        "requiresmanagerapproval": false,
+        "nosecurityextension": true,
+        "templatename": "NoSecExt",
+        "certificateapplicationpolicy": [
+          "1.3.6.1.5.5.7.3.2"
+        ]
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1134",
+          "RightName": "Enroll",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    },
+    {
+      "ObjectIdentifier": "template:ama",
+      "Properties": {
+        "name": "amatemplate@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=AMATemplate,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "certificatenameflag": 0,
+        "enrollmentflag": 0,
+        "authorizedsignatures": 0,
+        "schemaversion": 2,
+        "ekus": [
+          "1.3.6.1.5.5.7.3.2"
+        ],
+        "enrolleesuppliessubject": false,
+        "requiresmanagerapproval": false,
+        "nosecurityextension": false,
+        "templatename": "AMATemplate",
+        "certificateapplicationpolicy": [
+          "1.3.6.1.5.5.7.3.2"
+        ],
+        "certificatepolicy": [
+          "2.999.1.1"
+        ]
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1135",
+          "RightName": "Enroll",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    },
+    {
+      "ObjectIdentifier": "template:schema1",
+      "Properties": {
+        "name": "schema1@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=Schema1,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "certificatenameflag": 1,
+        "enrollmentflag": 0,
+        "authorizedsignatures": 0,
+        "schemaversion": 1,
+        "ekus": [
+          "1.3.6.1.5.5.7.3.1"
+        ],
+        "enrolleesuppliessubject": true,
+        "requiresmanagerapproval": false,
+        "nosecurityextension": false,
+        "templatename": "Schema1"
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1136",
+          "RightName": "Enroll",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    },
+    {
+      "ObjectIdentifier": "template:user",
+      "Properties": {
+        "name": "usertemplate@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=UserTemplate,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "certificatenameflag": 0,
+        "enrollmentflag": 0,
+        "authorizedsignatures": 0,
+        "schemaversion": 2,
+        "ekus": [
+          "1.3.6.1.5.5.7.3.2"
+        ],
+        "enrolleesuppliessubject": false,
+        "requiresmanagerapproval": false,
+        "nosecurityextension": false,
+        "templatename": "UserTemplate",
+        "certificateapplicationpolicy": [
+          "1.3.6.1.5.5.7.3.2"
+        ]
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-513",
+          "RightName": "Enroll",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    },
+    {
+      "ObjectIdentifier": "template:secure",
+      "Properties": {
+        "name": "secureuser@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=SecureUser,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "certificatenameflag": 1,
+        "enrollmentflag": 2,
+        "authorizedsignatures": 0,
+        "schemaversion": 2,
+        "ekus": [
+          "1.3.6.1.5.5.7.3.2"
+        ],
+        "enrolleesuppliessubject": true,
+        "requiresmanagerapproval": true,
+        "nosecurityextension": false,
+        "templatename": "SecureUser",
+        "certificateapplicationpolicy": [
+          "1.3.6.1.5.5.7.3.2"
+        ]
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1145",
+          "RightName": "Enroll",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    },
+    {
+      "ObjectIdentifier": "template:codesign",
+      "Properties": {
+        "name": "codesign@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=CodeSign,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "certificatenameflag": 1,
+        "enrollmentflag": 0,
+        "authorizedsignatures": 0,
+        "schemaversion": 2,
+        "ekus": [
+          "1.3.6.1.5.5.7.3.3"
+        ],
+        "enrolleesuppliessubject": true,
+        "requiresmanagerapproval": false,
+        "nosecurityextension": false,
+        "templatename": "CodeSign",
+        "certificateapplicationpolicy": [
+          "1.3.6.1.5.5.7.3.3"
+        ]
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1144",
+          "RightName": "Enroll",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    },
+    {
+      "ObjectIdentifier": "template:web",
+      "Properties": {
+        "name": "webserver@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=WebServer,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "certificatenameflag": 0,
+        "enrollmentflag": 0,
+        "authorizedsignatures": 0,
+        "schemaversion": 2,
+        "ekus": [
+          "1.3.6.1.5.5.7.3.1"
+        ],
+        "enrolleesuppliessubject": false,
+        "requiresmanagerapproval": false,
+        "nosecurityextension": false,
+        "templatename": "WebServer",
+        "certificateapplicationpolicy": [
+          "1.3.6.1.5.5.7.3.1"
+        ]
+      },
+      "Aces": [],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    },
+    {
+      "ObjectIdentifier": "template:disabled",
+      "Properties": {
+        "name": "disabledonly@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=DisabledOnly,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "certificatenameflag": 1,
+        "enrollmentflag": 0,
+        "authorizedsignatures": 0,
+        "schemaversion": 2,
+        "ekus": [
+          "1.3.6.1.5.5.7.3.2"
+        ],
+        "enrolleesuppliessubject": true,
+        "requiresmanagerapproval": false,
+        "nosecurityextension": false,
+        "templatename": "DisabledOnly",
+        "certificateapplicationpolicy": [
+          "1.3.6.1.5.5.7.3.2"
+        ]
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1143",
+          "RightName": "Enroll",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    },
+    {
+      "ObjectIdentifier": "template:approved",
+      "Properties": {
+        "name": "anypurposeapproved@viveka.lab",
+        "domain": "viveka.lab",
+        "distinguishedname": "CN=AnyPurposeApproved,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=viveka,DC=lab",
+        "ownersid": "S-1-5-21-1000000001-1000000002-1000000003-512",
+        "certificatenameflag": 0,
+        "enrollmentflag": 2,
+        "authorizedsignatures": 0,
+        "schemaversion": 2,
+        "ekus": [
+          "2.5.29.37.0"
+        ],
+        "enrolleesuppliessubject": false,
+        "requiresmanagerapproval": true,
+        "nosecurityextension": false,
+        "templatename": "AnyPurposeApproved",
+        "certificateapplicationpolicy": [
+          "2.5.29.37.0"
+        ]
+      },
+      "Aces": [
+        {
+          "PrincipalSID": "S-1-5-21-1000000001-1000000002-1000000003-1142",
+          "RightName": "Enroll",
+          "IsInherited": false
+        }
+      ],
+      "IsDC": false,
+      "UnconstrainedDelegation": false
+    }
+  ],
+  "meta": {
+    "count": 14,
+    "dataType": "certtemplates",
+    "version": 6,
+    "collectorVersion": "synthetic"
+  }
+}

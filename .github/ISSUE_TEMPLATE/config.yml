@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/vivekasokan-sec/ad-attack-path-audit/blob/main/SECURITY.md
+    about: Report a vulnerability in private. Do not open a public issue with a live export.

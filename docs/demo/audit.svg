@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="822" height="536" viewBox="0 0 822 536">
+<rect width="100%" height="100%" fill="#111318"/>
+<text x="14" y="27" fill="#7dcea0" font-family="DejaVu Sans Mono,monospace" font-size="15">viveka@VIVEKA-CL1:~$ hostname</text>
+<text x="14" y="47" fill="#e6e6e6" font-family="DejaVu Sans Mono,monospace" font-size="15">VIVEKA-CL1</text>
+<text x="14" y="67" fill="#7dcea0" font-family="DejaVu Sans Mono,monospace" font-size="15">viveka@VIVEKA-CL1:~$ LDAPTLS_REQCERT=never ldapsearch -H ldaps://192.0.2.10 \</text>
+<text x="14" y="87" fill="#7dcea0" font-family="DejaVu Sans Mono,monospace" font-size="15">    -x -LLL -D administrator@viveka.lab \</text>
+<text x="14" y="107" fill="#7dcea0" font-family="DejaVu Sans Mono,monospace" font-size="15">    -w &quot;$(sudo cat /var/lib/viveka-lab/admin.pass)&quot; \</text>
+<text x="14" y="127" fill="#7dcea0" font-family="DejaVu Sans Mono,monospace" font-size="15">    -b &#x27;OU=Domain Controllers,DC=viveka,DC=lab&#x27; &#x27;(cn=VIVEKA-DC)&#x27; cn dNSHostName</text>
+<text x="14" y="147" fill="#e6e6e6" font-family="DejaVu Sans Mono,monospace" font-size="15">dn: CN=VIVEKA-DC,OU=Domain Controllers,DC=viveka,DC=lab</text>
+<text x="14" y="167" fill="#e6e6e6" font-family="DejaVu Sans Mono,monospace" font-size="15">cn: VIVEKA-DC</text>
+<text x="14" y="187" fill="#e6e6e6" font-family="DejaVu Sans Mono,monospace" font-size="15">dNSHostName: VIVEKA-DC.viveka.lab</text>
+<text x="14" y="207" fill="#7dcea0" font-family="DejaVu Sans Mono,monospace" font-size="15">viveka@viveka-lab:~$ python3 -m ad_attack_path_audit measure \</text>
+<text x="14" y="227" fill="#7dcea0" font-family="DejaVu Sans Mono,monospace" font-size="15">    --input samples/live/directory.ldif \</text>
+<text x="14" y="247" fill="#7dcea0" font-family="DejaVu Sans Mono,monospace" font-size="15">    --labels samples/live/expected.json --as-of 2026-12-15</text>
+<text x="14" y="267" fill="#e6e6e6" font-family="DejaVu Sans Mono,monospace" font-size="15">Authorized use only. Analyze exports from Active Directory environments you own or are</text>
+<text x="14" y="287" fill="#e6e6e6" font-family="DejaVu Sans Mono,monospace" font-size="15">explicitly authorized to assess. This tool does not collect data, authenticate, or</text>
+<text x="14" y="307" fill="#e6e6e6" font-family="DejaVu Sans Mono,monospace" font-size="15">contact a domain.</text>
+<text x="14" y="327" fill="#e6e6e6" font-family="DejaVu Sans Mono,monospace" font-size="15">detection_rate: 1.000</text>
+<text x="14" y="347" fill="#e6e6e6" font-family="DejaVu Sans Mono,monospace" font-size="15">false_positive_rate: 0.000</text>
+<text x="14" y="367" fill="#e6e6e6" font-family="DejaVu Sans Mono,monospace" font-size="15">true_positives: 12</text>
+<text x="14" y="387" fill="#e6e6e6" font-family="DejaVu Sans Mono,monospace" font-size="15">false_negatives: 0</text>
+<text x="14" y="407" fill="#e6e6e6" font-family="DejaVu Sans Mono,monospace" font-size="15">false_positives: 0</text>
+<text x="14" y="427" fill="#e6e6e6" font-family="DejaVu Sans Mono,monospace" font-size="15">true_negatives: 16</text>
+<text x="14" y="447" fill="#e6e6e6" font-family="DejaVu Sans Mono,monospace" font-size="15">unexpected: 0</text>
+<text x="14" y="467" fill="#7dcea0" font-family="DejaVu Sans Mono,monospace" font-size="15">viveka@viveka-lab:~$ sed -n &#x27;17p;23p&#x27; docs/live-output/report.md</text>
+<text x="14" y="487" fill="#e6e6e6" font-family="DejaVu Sans Mono,monospace" font-size="15">12 findings: 5 critical, 4 high, 3 medium.</text>
+<text x="14" y="507" fill="#e6e6e6" font-family="DejaVu Sans Mono,monospace" font-size="15">| 1 | critical | ADCS_ESC1 | vivekauser@viveka.lab | 1 |</text>
+<text x="14" y="527" fill="#7dcea0" font-family="DejaVu Sans Mono,monospace" font-size="15">viveka@viveka-lab:~$</text>
+</svg>
