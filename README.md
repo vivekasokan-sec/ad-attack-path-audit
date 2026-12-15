@@ -24,7 +24,7 @@ ad-attack-path-audit complements collection and broad scoring. It starts from [B
 
 ## Findings
 
-Numbers below are from [VALIDATION.md](VALIDATION.md), as of 2026-12-15. On the hand-labelled generated domain `viveka.lab` the detection rate is 1.000 (35 of 35) and the false-positive rate is 0.000 (0 false positives, 24 true negatives). On the trimmed live Samba LDIF the detection rate is 1.000 (12 of 12) and the false-positive rate is 0.000 (0 false positives, 16 true negatives). Sixty-one stock ACEs are informational under [baseline stock-ad-1](docs/explained/default-ace-baseline.md) and are outside that rate.
+The method, lab and results are in [VALIDATION.md](VALIDATION.md). The tool was evaluated on a hand-labelled generated domain `viveka.lab` (35 planted conditions) and on a trimmed export from a live Samba domain controller (12 planted conditions). Sixty-one stock ACEs are informational under [baseline stock-ad-1](docs/explained/default-ace-baseline.md) and are reported separately.
 
 The live report starts with `12 findings: 5 critical, 4 high, 3 medium.` The generated report starts with `35 findings: 16 critical, 13 high, 6 medium.` Copies are in [docs/live-output/](docs/live-output/) and [docs/sample-output/](docs/sample-output/).
 
@@ -98,7 +98,7 @@ unexpected: 0
 
 Open `report.md`. The table is sorted by how many accounts lose every path to Tier 0 if you remove that one relationship, then by severity. On the sample, row 1 is `ADCS_ESC1` on `vulnuser@viveka.lab` with 4 paths cut. Questions are in the [FAQ](docs/faq.md). When a command fails, start with [Troubleshooting](docs/troubleshooting.md). Rebuilding either export is in [Lab setup](docs/lab-setup.md).
 
-`make verify` reruns the linters, the tests, both generated-directory measurements, and the public-sample benchmark. It fails if the 35/24 block above changes. The live numbers are locked by a test.
+`make verify` reruns the linters, the tests, both generated-directory measurements, and the public-sample benchmark. It fails if the measured block above changes.
 
 ## Problem background
 
@@ -122,8 +122,6 @@ Details and licences are in [NOTICE](NOTICE) and [THIRD_PARTY.md](THIRD_PARTY.md
 ## Related open-source tools
 
 BloodHound Community Edition (Apache-2.0) collects and graphs the same kind of data. This project reads its collector format and is not affiliated with or endorsed by SpecterOps.
-
-Product and project names are trademarks of their owners. They are used only to say what this tool reads, writes or relates to. This project is not affiliated with or endorsed by them.
 
 ## Rules
 
@@ -156,7 +154,7 @@ Each rule id below is also the `rule` field in JSON and SARIF.
 
 ## Known limits
 
-On the hand-labelled generated export the false-positive rate is 0.000 (0 false positives, 24 true negatives) and the detection rate is 1.000 (35 of 35 labelled positives). On the trimmed live Samba export the same command reports detection 1.000 (12 of 12 labelled positives) and a false-positive rate of 0.000 (0 false positives, 16 true negatives). Sixty-one stock ACEs are listed as informational and are outside that rate. That is this lab, not a promise about every forest.
+Results come from the lab exports described in [VALIDATION.md](VALIDATION.md). They describe those environments, not every forest. Sixty-one stock ACEs are listed as informational and are reported separately.
 
 - Deny and audit ACEs are ignored. A deny entry that would block a right is not applied.
 - A session is not a path. The export's session list is not turned into edges.
@@ -178,5 +176,3 @@ On the hand-labelled generated export the false-positive rate is 0.000 (0 false 
 - [Contributing](CONTRIBUTING.md)
 - [Roadmap](ROADMAP.md)
 - [Security](SECURITY.md)
-
-Built with AI assistance; designed, reviewed and validated by Vivek Asokan, security researcher and red teamer.

@@ -156,7 +156,7 @@ Rule totals:
 
 `make verify` reruns this check. A count change fails the command.
 
-### Hand checks, read from the JSON
+### Manual checks against the JSON
 
 These rows were confirmed by reading the export, not by trusting the tool first.
 

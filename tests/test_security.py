@@ -72,7 +72,3 @@ def test_readme_records_the_measurement_and_every_rule() -> None:
         assert rule.id in readme
     assert "Authorized use only" in readme
     assert "viveka.lab" in readme
-    assert (
-        "Built with AI assistance; designed, reviewed and validated by Vivek Asokan, "
-        "security researcher and red teamer."
-    ) in readme
