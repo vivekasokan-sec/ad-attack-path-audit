@@ -23,7 +23,7 @@ Repository = "https://github.com/vivekasokan-sec/ad-attack-path-audit"
 
 [project.optional-dependencies]
 # pytest 9.2.0 satisfies the 9.0.3 floor (PYSEC-2026-1845).
-dev = ["pytest==9.2.0", "ruff==0.17.7", "mypy==2.5.0"]
+dev = ["pytest==9.2.0", "ruff==0.17.8", "mypy==2.5.0"]
 
 [project.scripts]
 ad-audit = "ad_attack_path_audit.cli:main"
