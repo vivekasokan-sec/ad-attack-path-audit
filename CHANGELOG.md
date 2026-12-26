@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.1.3 - 2026-12-26
+
+- Updated the development dependencies `ruff` to 0.17.8 and `mypy` to 2.5.0.
+
 Docs and licence notices. The README states the problem, the gap, and the measured results. `NOTICE` and `THIRD_PARTY.md` record networkx, the MITRE ATT&CK terms, and the Samba 4.19.5 provenance of the trimmed live LDIF.
 
 ## 0.1.2 - 2026-12-15

@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Asokan
     given-names: Vivek
-version: 0.1.2
-date-released: 2026-12-15
+version: 0.1.3
+date-released: "2026-12-26"
 license: MIT
 url: https://github.com/vivekasokan-sec/ad-attack-path-audit
 repository-code: https://github.com/vivekasokan-sec/ad-attack-path-audit

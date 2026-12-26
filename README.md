@@ -38,7 +38,7 @@ Use Python 3.11 or newer. From this directory:
 python -m pip install -e ".[dev]"
 ```
 
-Expected output ends with a line like `Successfully installed ad-attack-path-audit-0.1.2` (plus the pinned libraries).
+Expected output ends with a line like `Successfully installed ad-attack-path-audit-0.1.3` (plus the pinned libraries).
 
 1. Score the BloodHound JSON sample against the hand-written answer key:
 
